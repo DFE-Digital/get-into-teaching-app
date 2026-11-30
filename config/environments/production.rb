@@ -57,8 +57,8 @@ Rails.application.configure do
   # Don't log any deprecations.
   config.active_support.report_deprecations = false
 
-  # Replace the default in-process memory cache store with a durable alternative.
-  config.cache_store = :redis_cache_store, { namespace: "GIT" }
+  # Solid Cache, stored in the primary database (see config/cache.yml).
+  config.cache_store = :solid_cache_store, { namespace: "GIT" }
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
   # config.active_job.queue_adapter = :resque
@@ -103,7 +103,7 @@ Rails.application.configure do
 
   config.x.http_auth = ENV["BASIC_AUTH_CREDENTIALS"].presence
 
-  config.x.api_client_cache_store = ActiveSupport::Cache::RedisCacheStore.new(namespace: "GIT-HTTP")
+  config.x.api_client_cache_store = ActiveSupport::Cache.lookup_store(:solid_cache_store, namespace: "GIT-HTTP")
 
   config.x.basic_auth = ENV["BASIC_AUTH"]
 
