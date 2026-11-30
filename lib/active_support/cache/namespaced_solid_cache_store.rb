@@ -11,7 +11,7 @@ module ActiveSupport
 
         writing_all(failsafe: :clear, failsafe_returning: nil) do
           SolidCache::Entry
-            .where("substring(key from 1 for ?) = ?", namespace_prefix.bytesize, namespace_prefix)
+            .where(key: namespace_prefix...namespace_prefix_upper_bound)
             .in_batches
             .delete_all
         end
@@ -23,6 +23,11 @@ module ActiveSupport
         namespace = options[:namespace]
         namespace = namespace.call if namespace.respond_to?(:call)
         "#{namespace}:".b if namespace.present?
+      end
+
+      # The prefix ends in ":", so incrementing it gives the first key after the namespace.
+      def namespace_prefix_upper_bound
+        namespace_prefix.dup.tap { |bound| bound.setbyte(-1, bound.getbyte(-1) + 1) }
       end
     end
   end
