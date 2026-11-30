@@ -58,7 +58,7 @@ Rails.application.configure do
   config.active_support.report_deprecations = false
 
   # Solid Cache, stored in the primary database (see config/cache.yml).
-  config.cache_store = :solid_cache_store, { namespace: "GIT" }
+  config.cache_store = :namespaced_solid_cache_store, { namespace: "GIT" }
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
   # config.active_job.queue_adapter = :resque
@@ -103,7 +103,8 @@ Rails.application.configure do
 
   config.x.http_auth = ENV["BASIC_AUTH_CREDENTIALS"].presence
 
-  config.x.api_client_cache_store = ActiveSupport::Cache.lookup_store(:solid_cache_store, namespace: "GIT-HTTP")
+  # Built in config/initializers/git_api_client.rb, once Solid Cache is configured.
+  config.x.api_client_cache_store = [:namespaced_solid_cache_store, { namespace: "GIT-API" }]
 
   config.x.basic_auth = ENV["BASIC_AUTH"]
 
