@@ -63,4 +63,9 @@ DfE::Analytics.configure do |config|
   end
 
   config.azure_federated_auth = ENV.include? "GOOGLE_CLOUD_CREDENTIALS"
+
+  # Perform airbyte checks on startup and allow airbyte config generation
+  # Review and development both run as "rolling", so use the variable that
+  # Terraform sets only when Airbyte is enabled.
+  config.airbyte_enabled = ENV["BIGQUERY_AIRBYTE_DATASET"].present?
 end

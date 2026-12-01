@@ -120,5 +120,12 @@ variable "pg_airbyte_enabled" {
 }
 
 locals {
+  gcp_project_id    = "get-into-teaching"
+  gcp_region        = "europe-west2"
+  gcp_taxonomy_id   = "6582996680844371982"
+  gcp_policy_tag_id = "3882815557042264125"
+  gcp_keyring       = "git-key-ring"
+  gcp_key           = "git-key"
+
   postgres_ssl_mode = var.enable_postgres_ssl ? "require" : "disable"
 }
