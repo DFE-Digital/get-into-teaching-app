@@ -1,7 +1,7 @@
 # ADR 0001: Move session management from Redis to a Rails-native session store
 
-- **Status:** Proposed (documentation only; no runtime change is made by this ADR)
-- **Scope:** Rails session storage (`_dfe_session`). Other Redis use (Sidekiq, the Rails cache) is out of scope.
+- **Status:** Accepted. Sessions were moved in #5301; `Rails.cache` and the API client HTTP cache were moved to Solid Cache in a follow-up change.
+- **Scope:** Rails session storage (`_dfe_session`) and the Rails cache stores (`Rails.cache` and the API client HTTP cache). Sidekiq's use of Redis is out of scope.
 
 ## Context
 
@@ -26,6 +26,10 @@ Replace Redis-backed sessions with Rails' built-in **`:cache_store` session stor
 3. Solid Cache removes rows only by `max_age` and `max_size`, not by `expires_in` (expired entries are just not returned). Set `max_age` (`config/cache.yml`, currently 2 days) longer than the longest TTL stored, and size `max_size` so live sessions are not evicted early.
 4. Development and test keep their current cookie/null/memory configuration. Production behaviour is covered by a test that uses a session larger than 4 KB.
 5. Remove the `redis-session-store` gem and the session configuration once the switch is complete. The `redis` gem and the `REDIS` pool are only removed when nothing else uses them.
+
+## Update: application caches
+
+In production, `config.cache_store` (namespace `GIT`) and the API client HTTP cache (`config.x.api_client_cache_store`, namespace `GIT-API`) also use Solid Cache instead of `:redis_cache_store`. They share `solid_cache_entries` and its `max_age`/`max_size` limits with sessions, so cache pressure can evict sessions. Both use `ActiveSupport::Cache::NamespacedSolidCacheStore` (`lib/active_support/cache/`), whose `clear` only deletes its own namespace: `SolidCache::Store#clear` truncates the whole table, and the API client clears its HTTP cache on every teaching event POST/PUT, which would otherwise log every user out. Redis is still required by Sidekiq, so the `redis` gem, the `REDIS` pool and the `Healthcheck` Redis check remain. The separate Redis cache instance in Terraform (`redis-cache-store`, `deploy_redis_cache`) is no longer used by the app and can be removed.
 
 ## Rationale and consequences
 

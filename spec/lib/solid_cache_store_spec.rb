@@ -1,6 +1,9 @@
 require "rails_helper"
+require_relative "../support/solid_cache_support"
 
 RSpec.describe "Solid Cache" do # rubocop:disable RSpec/DescribeClass
+  include_context "without Solid Cache background expiry"
+
   subject(:store) { ActiveSupport::Cache.lookup_store(:solid_cache_store, namespace: "session-spec") }
 
   after { SolidCache::Entry.delete_all }
