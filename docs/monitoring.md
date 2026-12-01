@@ -1,5 +1,8 @@
 # Monitoring
 
+For background worker backlog, heartbeats, failure recovery and processed-job
+cleanup, see [Solid Queue operations](solid-queue.md#monitoring-and-recovery).
+
 ## Logs
 
 We use [logit.io](https://kibana.logit.io/app/kibana) to host a Kibana instance for our logs. The logs persist for **14 days** and contain logs for all our production and test instances. You can filter to a specific instance using the `cf.app` field.

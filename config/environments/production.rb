@@ -61,8 +61,7 @@ Rails.application.configure do
   # Solid Cache, stored in the primary database (see config/cache.yml).
   config.cache_store = :namespaced_solid_cache_store, { namespace: "GIT" }
 
-  # Replace the default in-process and non-durable queuing backend for Active Job.
-  # config.active_job.queue_adapter = :resque
+  # Queue backend selection is staged via JOB_QUEUE_ADAPTER (see docs/solid-queue.md).
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
