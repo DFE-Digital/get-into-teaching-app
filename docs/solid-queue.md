@@ -59,6 +59,9 @@ discarding failed analytics work before production enablement.
    `job_queue_adapter = "sidekiq"`. `db:prepare` creates queue tables before web
    and workers start. Both Redis resources, Sidekiq dependencies and old schedule
    configuration intentionally remain available.
+   Database tasks skip the Redis startup ping, so unavailable Redis cannot block
+   schema preparation. Normal Sidekiq-backed application startup still checks
+   Redis; this exception does not fix a Redis outage for existing Sidekiq workers.
 2. Inventory Sidekiq queues, busy jobs, scheduled jobs, retry/dead sets and actual
    recurring registrations. Confirm DB capacity, connection budget and shutdown
    grace. Rehearse on a non-production environment, including delayed jobs.
