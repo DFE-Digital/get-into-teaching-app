@@ -25,6 +25,17 @@ RSpec.describe "Solid Queue configuration and retention", type: :job do
     expect(DfE::Analytics.config.excluded_models_proc.call(UserFeedback)).to be_falsey
   end
 
+  it "blocklists every column of every Solid Queue table" do
+    connection = ActiveRecord::Base.connection
+    tables = connection.tables.grep(/\Asolid_queue_/)
+    blocklist = Rails.application.config_for(:analytics_blocklist)
+
+    expect(tables).not_to be_empty
+    tables.each do |table|
+      expect(blocklist.fetch(table.to_sym)).to match_array(connection.columns(table).map(&:name))
+    end
+  end
+
   it "keeps the production analytics schedule in UTC" do
     task = Rails.application.config_for(:recurring, env: :production).send_entity_table_checks_to_bigquery
 
