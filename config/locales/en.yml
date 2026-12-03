@@ -194,7 +194,7 @@ en:
             Scholarships of %{scholarships_languagesfrenchgermanspanish} are available for trainee French, German, and Spanish language teachers if you're eligible.<br><br>
 
             Bursaries of %{bursaries_postgraduate_languagesother} are available for all trainee language teachers if you're eligible. These bursaries include ancient languages.
-          default: "Bursaries are available for trainee language teachers if you're eligible."
+          default: "Bursaries are available for trainee languages teachers if you're eligible."
       maths:
         name: "Maths"
         group: "Secondary"
