@@ -65,7 +65,7 @@ en:
         funding:
           2026: "Bursaries of %{bursaries_2026_postgraduate_biology} are available for <a href=\"/life-as-a-teacher/explore-subjects/biology\">trainee biology teachers</a> if you're eligible."
           2025: "Bursaries of %{bursaries_postgraduate_biology} are available for <a href=\"/life-as-a-teacher/explore-subjects/biology\">trainee biology teachers</a> if you're eligible."
-          default: "Bursaries are available for <a href=\"/life-as-a-teacher/explore-subjects/biology\">trainee biology teachers</a> if you're eligible."
+          default: "Bursaries are not available for this subject."
       business_studies:
         name: "Business studies"
         group: "Secondary"
@@ -88,7 +88,7 @@ en:
         funding:
           2026: "Bursaries of %{bursaries_2026_postgraduate_citizenship} are available for trainee citizenship teachers if you're eligible."
           2025: "Scholarships or bursaries are not available for this subject."
-          default: "Bursaries are not available for this subject."
+          default: "Bursaries are available for trainee citizenship teachers if you're eligible."
       classics:
         name: "Classics"
         group: "Secondary"
@@ -168,7 +168,7 @@ en:
         funding:
           2026: "Bursaries of %{bursaries_2026_postgraduate_geography} are available for trainee geography teachers if you're eligible."
           2025: "Bursaries of %{bursaries_postgraduate_geography} are available for trainee geography teachers if you're eligible."
-          default: "Bursaries are available for trainee geography teachers if you're eligible."
+          default: "Bursaries are not available for this subject."
       health_and_social_care:
         name: "Health and social care"
         group: "Secondary"
@@ -210,7 +210,7 @@ en:
         funding:
           2026: "Bursaries of %{bursaries_2026_postgraduate_music} are available for trainee music teachers if you're eligible."
           2025: "Scholarships or bursaries are not available for this subject."
-          default: "Bursaries are not available for this subject."
+          default: "Bursaries are available for <a href=\"/life-as-a-teacher/explore-subjects/music\">trainee music teachers</a> if you're eligible."
       physical_group:
         name: "Physical education"
         group: "Secondary"
@@ -240,7 +240,7 @@ en:
         funding:
           2026: "Bursaries of %{bursaries_2026_postgraduate_religious_education} are available for RE teachers if you're eligible."
           2025: "Scholarships or bursaries are not available for this subject."
-          default: "Bursaries are not available for this subject."
+          default: "Bursaries are available for <a href=\"/life-as-a-teacher/explore-subjects/religious-education\">trainee RE teachers</a> if you're eligible."
       science:
         name: "Science"
         group: "Secondary"
