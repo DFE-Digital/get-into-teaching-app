@@ -2,6 +2,12 @@ require "rails_helper"
 require "page_modification_tracker"
 
 RSpec.describe TrackPageModificationsJob, type: :job do
+  it "preserves the deploy action's enqueue payload and queue" do
+    expect {
+      described_class.perform_later(host: "test.host")
+    }.to have_enqueued_job(described_class).with(host: "test.host").on_queue("default")
+  end
+
   describe "#perform" do
     let(:host) { "test.host" }
     let(:tracker) { instance_double(PageModificationTracker) }

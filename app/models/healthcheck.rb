@@ -34,6 +34,7 @@ class Healthcheck
   end
 
   def test_redis
+    return nil unless Rails.application.config.active_job.queue_adapter == :sidekiq
     return nil unless ENV["REDIS_URL"]
 
     REDIS.with(&:ping) == "PONG"
