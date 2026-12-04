@@ -66,10 +66,10 @@ discarding failed analytics work before production enablement.
    recurring registrations. Confirm DB capacity, connection budget and shutdown
    grace. Rehearse on a non-production environment, including delayed jobs.
 3. Validate with `JOB_QUEUE_ADAPTER=solid_queue DB_POOL=7 bin/jobs check`.
-   Temporarily start a Solid Queue worker with this environment, using the same
-   application image/identity, before changing producers. Check heartbeat and
-   process logs and exercise a harmless job. Do not execute real production
-   analytics from a local smoke test.
+   Temporarily start a Solid Queue worker with `bin/jobs --skip-recurring` and
+   the same environment/image/identity before changing producers. Keep recurring
+   scheduling disabled until step 4. Check heartbeats/logs and exercise a harmless
+   job. Do not execute real production analytics from a local smoke test.
 4. Choose a controlled producer pause/drain or a temporary drain-only Sidekiq
    deployment using the old image. Disable Sidekiq recurring registration before
    enabling the equivalent Solid Queue scheduler. A normal rolling update of the
