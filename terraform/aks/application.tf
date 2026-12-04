@@ -37,6 +37,8 @@ module "application_configuration" {
     #   keeping here as a reminder, but went be set in aks and need to confirm impact
     APP_ASSETS_URL           = length(var.asset_hostnames) == 0 ? "" : "https://${var.asset_hostnames[0]}.education.gov.uk"
     GOOGLE_CLOUD_CREDENTIALS = var.enable_dfe_analytics_federated_auth ? module.dfe_analytics[0].google_cloud_credentials : null
+    AIRBYTE_CLIENT_ID        = var.airbyte_enabled ? module.infrastructure_secrets.map.AIRBYTE-CLIENT-ID : null
+    AIRBYTE_CLIENT_SECRET    = var.airbyte_enabled ? module.infrastructure_secrets.map.AIRBYTE-CLIENT-SECRET : null
     AIRBYTE_CONFIGURATION = var.airbyte_enabled ? jsonencode({
       SOURCE_ID      = module.airbyte[0].airbyte_source_id
       DESTINATION_ID = module.airbyte[0].airbyte_destination_id
