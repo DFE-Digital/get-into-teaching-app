@@ -97,17 +97,28 @@ variable "enable_prometheus_monitoring" {
   default = false
 }
 
-variable "sidekiq_memory_max" {
-  description = "maximum memory of the sidekiq"
+variable "worker_memory_max" {
+  description = "Maximum memory of the background worker"
   default     = "1Gi"
 }
 
-variable "sidekiq_replicas" {
-  description = "number of replicas of the sidekiq"
+variable "worker_replicas" {
+  description = "Number of background worker replicas"
   default     = 1
 }
 
 variable "postgres_version" { default = 17 }
+
+variable "job_queue_adapter" {
+  description = "Active Job backend; switch only after completing the queue cutover runbook"
+  type        = string
+  default     = "sidekiq"
+
+  validation {
+    condition     = contains(["sidekiq", "solid_queue"], var.job_queue_adapter)
+    error_message = "job_queue_adapter must be sidekiq or solid_queue."
+  }
+}
 
 variable "deploy_redis_cache" {
   default     = false

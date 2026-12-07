@@ -1,4 +1,6 @@
 DfE::Analytics.configure do |config|
+  # Queue payloads and internal housekeeping must never generate analytics jobs.
+  config.excluded_models_proc = ->(model) { model < SolidQueue::Record }
   # Whether to log events instead of sending them to BigQuery.
   #
   config.log_only = false

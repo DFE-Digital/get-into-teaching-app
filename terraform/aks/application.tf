@@ -20,14 +20,14 @@ module "application_configuration" {
     BIGQUERY_DATASET    = var.dataset_name
     BIGQUERY_PROJECT_ID = "get-into-teaching"
     BIGQUERY_TABLE_NAME = "events"
-
+    JOB_QUEUE_ADAPTER   = var.job_queue_adapter
     BIGQUERY_AIRBYTE_DATASET = var.airbyte_enabled ? local.gcp_dataset_name : null
     AIRBYTE_SERVER_URL       = var.airbyte_enabled ? local.airbyte_server_url : null
     BIGQUERY_POLICY_TAGS     = var.airbyte_enabled ? "{\"hidden\":\"projects/${local.gcp_project_id}/locations/${local.gcp_region}/taxonomies/${local.gcp_taxonomy_id}/policyTags/${local.gcp_policy_tag_id}\"}" : null
   }
   secret_variables = {
-    DATABASE_URL = module.postgres.url
-    REDIS_URL    = module.redis-cache.url
+    DATABASE_URL    = module.postgres.url
+    REDIS_URL       = module.redis-cache.url
     REDIS_CACHE_URL = var.deploy_redis_cache ? module.redis-cache-store[0].url : module.redis-cache.url
     # below added from paas config
     HTTPAUTH_PASSWORD = module.infrastructure_secrets.map.HTTP-PASSWORD,
@@ -107,9 +107,9 @@ module "worker_application" {
   kubernetes_config_map_name = module.application_configuration.kubernetes_config_map_name
   kubernetes_secret_name     = module.application_configuration.kubernetes_secret_name
   docker_image               = var.docker_image
-  command                    = ["/bin/sh", "-c", "bundle exec sidekiq -C config/sidekiq.yml"]
-  max_memory                 = var.sidekiq_memory_max
-  replicas                   = var.sidekiq_replicas
+  command                    = ["/app/bin/worker"]
+  max_memory                 = var.worker_memory_max
+  replicas                   = var.worker_replicas
   enable_logit               = var.enable_logit
 
   enable_prometheus_monitoring = var.enable_prometheus_monitoring
