@@ -209,6 +209,9 @@
 
 "static/images/content/hero-images/dfe_lowther_room_6595.jpg":
   alt: "Pupils in an art lesson putting their hands up"
+  variants:
+    - "static/images/content/hero-images/dfe_lowther_room_6595--mobile.jpg"
+    - "static/images/content/hero-images/dfe_lowther_room_6595--tablet.jpg"
 
 "static/images/content/hero-images/maths-1-1.jpg":
   alt: "A maths teacher working alongside a pupil"
@@ -218,9 +221,15 @@
 
 "static/images/content/hero-images/def_ark_maths-3-9-0524-v1.jpg":
   alt: "A teacher at a pupil's desk"
+  variants:
+    - "static/images/content/hero-images/def_ark_maths-3-9-0524-v1--mobile.jpg"
+    - "static/images/content/hero-images/def_ark_maths-3-9-0524-v1--tablet.jpg"
 
 "static/images/content/hero-images/def_ark_maths-3-9-0524.jpg":
   alt: "A teacher speaking to a classroom of pupils"
+  variants:
+    - "static/images/content/hero-images/def_ark_maths-3-9-0524--mobile.jpg"
+    - "static/images/content/hero-images/def_ark_maths-3-9-0524--tablet.jpg"
 
 "static/images/content/hero-images/maths-pythagoras2.jpg":
   alt: "A maths teacher demonstrating maths theory to pupils"
@@ -242,6 +251,9 @@
 
 "static/images/content/hero-images/d0fe07v2-1-jacob.jpg":
   alt: "A teacher talking to students in a studio"
+  variants:
+    - "static/images/content/hero-images/d0fe07v2-1-jacob--mobile.jpg"
+    - "static/images/content/hero-images/d0fe07v2-1-jacob--tablet.jpg"
 
 "static/images/content/hero-images/0003.jpg":
   alt: "Two teachers having a conversation in the staff room"
