@@ -29,7 +29,7 @@ description: |-
     Find out how to become a maths teacher, including what you'll be teaching and what funding is available to help you train.
 layout: "layouts/minimal"
 colour: "gitpurple-gitpurple white-text"
-image: "static/images/content/hero-images/maths-pythagoras.jpg"
+image: "static/images/content/hero-images/def_ark_maths-3-9-0524.jpg"
 content:
   - "content/shared/subject-pages/header"
   - "content/life-as-a-teacher/explore-subjects/maths/article"

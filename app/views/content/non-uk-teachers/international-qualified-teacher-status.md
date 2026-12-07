@@ -6,7 +6,7 @@ description: |-
 navigation: 20.50
 navigation_title: Get international qualified teacher status (iQTS)
 navigation_description: Train from anywhere in the world to get international qualified teacher status (iQTS), backed by England’s Department for Education.
-image: "static/images/content/hero-images/peer-to-peer-collaboration.jpg"
+image: "static/images/content/hero-images/geography2.jpg"
 backlink: "../"
 timed_financial_content:
   scholarship_opportunities:
