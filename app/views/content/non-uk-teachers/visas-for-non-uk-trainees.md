@@ -79,7 +79,7 @@ $ukraine-visas$
 
 Most teacher training courses in England are fee-paying. This means you will need to pay tuition fees to train.
 
-You will need a Student visa if you’re on a fee-paying course. Your Student visa must be sponsored by your teacher training provider and approved by UK Visas and Immigration (UKVI). UKVI may invite you to an interview as part of the approval process.
+You will need a Student visa if you’re on a fee-paying course. Your Student visa must be sponsored by your teacher training provider and approved by [UK Visas and Immigration](https://www.gov.uk/government/organisations/uk-visas-and-immigration) (UKVI). UKVI may invite you to an interview as part of the approval process.
 
 Find out more about [studying in the UK on a Student visa](https://www.gov.uk/student-visa).
 
