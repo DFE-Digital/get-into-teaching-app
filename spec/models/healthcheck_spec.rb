@@ -78,6 +78,7 @@ describe Healthcheck do
     subject { described_class.new.test_redis }
 
     before do
+      allow(Rails.application.config.active_job).to receive(:queue_adapter).and_return(:sidekiq)
       allow(ENV).to receive(:[]).and_call_original
       allow(ENV).to receive(:[]).with("REDIS_URL").and_return \
         "redis://localhost:6379/1"
@@ -103,6 +104,17 @@ describe Healthcheck do
       before { allow(ENV).to receive(:[]).with("REDIS_URL").and_return nil }
 
       it { is_expected.to be_nil }
+    end
+
+    context "when Solid Queue is selected" do
+      before do
+        allow(Rails.application.config.active_job).to receive(:queue_adapter).and_return(:solid_queue)
+      end
+
+      it "does not contact Redis" do
+        expect(REDIS).not_to receive(:with)
+        expect(subject).to be_nil
+      end
     end
   end
 
