@@ -2,7 +2,7 @@
 
 The repository ships a [dev container](https://containers.dev/) so that anyone —
 developers and content editors alike — can run a full local copy of the website
-without installing Ruby, Node, PostgreSQL or Redis themselves. Everything is
+without installing Ruby, Node or PostgreSQL themselves. Everything is
 installed, configured and started for you.
 
 You can use it two ways:
@@ -107,11 +107,11 @@ All configuration lives in [`.devcontainer/`](../.devcontainer):
 
 - `devcontainer.json` — the Ruby/Node versions, VS Code extensions and settings,
   forwarded ports and the `postCreateCommand`.
-- `docker-compose.yml` — the app, PostgreSQL and Redis services, plus the
-  `DB_*` and `REDIS_URL` environment variables the app reads.
+- `docker-compose.yml` — the app and PostgreSQL services, plus the
+  `DB_*` environment variables the app reads.
 - `boot.sh` — runs once after the container is created: installs the locked
   Bundler version, runs `bin/setup`, and writes a "ready" marker when done.
 - `start-app.sh` — launched by the **Start Get Into Teaching** task; waits for
   the ready marker, then runs `bin/dev`.
 
-Forwarded ports: `3000` (website), `5432` (PostgreSQL) and `6379` (Redis).
+Forwarded ports: `3000` (website) and `5432` (PostgreSQL).

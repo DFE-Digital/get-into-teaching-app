@@ -214,9 +214,6 @@ GEM
       bigdecimal
       rexml
     crass (1.0.8)
-    cronex (0.15.0)
-      tzinfo
-      unicode (>= 0.4.4.5)
     cssbundling-rails (1.4.3)
       railties (>= 6.0.0)
     csv (3.3.5)
@@ -656,15 +653,6 @@ GEM
       concurrent-ruby (~> 1.0, >= 1.0.2)
     shoulda-matchers (6.4.0)
       activesupport (>= 5.2.0)
-    sidekiq (6.5.5)
-      connection_pool (>= 2.2.2)
-      rack (~> 2.0)
-      redis (>= 4.5.0)
-    sidekiq-cron (2.4.0)
-      cronex (>= 0.13.0)
-      fugit (~> 1.8, >= 1.11.1)
-      globalid (>= 1.0.1)
-      sidekiq (>= 6.5.0)
     signet (0.22.0)
       addressable (~> 2.8)
       faraday (>= 0.17.5, < 3.a)
@@ -705,7 +693,6 @@ GEM
     tzinfo (2.0.6)
       concurrent-ruby (~> 1.0)
     uber (0.1.0)
-    unicode (0.4.4.5)
     unicode-display_width (3.3.0)
       unicode-emoji (~> 4.3)
     unicode-emoji (4.3.0)
@@ -815,7 +802,6 @@ DEPENDENCIES
   rack-page_caching!
   rails (~> 8.1.4)
   rails_semantic_logger (~> 4.20.0)
-  redis
   reline
   rexml (>= 3.2.5)
   rinku
@@ -828,8 +814,6 @@ DEPENDENCIES
   sentry-rails (>= 5.10.0)
   sentry-ruby (~> 6.2.0)
   shoulda-matchers
-  sidekiq (>= 6.5.5, < 6.5.6)
-  sidekiq-cron
   simplecov
   skylight (~> 7.0.0)
   solid_cache (~> 1.0)

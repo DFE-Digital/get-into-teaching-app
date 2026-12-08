@@ -1,7 +1,7 @@
 # Development
 
 > The quickest way to get a local copy running — without installing Ruby, Node,
-> PostgreSQL or Redis yourself — is the [dev container](codespaces.md). The steps
+> PostgreSQL yourself — is the [dev container](codespaces.md). The steps
 > below are for running the app natively on your own machine.
 
 ## Setting up the app in development
@@ -11,7 +11,7 @@
 * Run `rails db:prepare` to setup the database
 * Run `az login` and then `make local setup-local-env` to populate development secrets
 * Run `./bin/dev` to run the rails server, the JavaScript and CSS watchers, and Solid Queue. Run `rails db:prepare` first to create its tables. JavaScript is bundled with esbuild and CSS with Dart Sass and PostCSS into `app/assets/builds` (served by Propshaft); use `yarn build` and `yarn build:css` to build them once, or `yarn build:css:watch` to build and then watch the CSS.
-* See [Solid Queue](solid-queue.md) for backend selection, retention, deployment cutover and recovery. Redis remains available during the staged migration but is not used by the default development worker.
+* See [Solid Queue](solid-queue.md) for retention, monitoring and recovery.
 
 ### Running the app with a local api
 
