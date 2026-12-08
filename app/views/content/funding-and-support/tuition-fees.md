@@ -13,15 +13,8 @@ expander:
     title: postgraduate fees
     text: |-
       <p>
-      Tuition fees vary depending on the provider. On average, they cost around $fees_pgitt_internationalaverage$ for non-UK citizens.</p>
-      <p>The maximum fee is around:</p>
-      <p>
-      <ul>
-      <li>$fees_pgitt_internationalmaxfulltime$ per year for a full-time course</li>
-      <li>$fees_pgitt_internationalmaxparttime$ per year for a part-time course</li></ul>
-      </p>
-      <p>
-      Find out more about <a href="/non-uk-teachers/fees-and-funding-for-non-uk-trainees">fees and financial support for non-UK trainee teachers</a>.</p>
+      Tuition fees vary depending on the provider and are usually higher for non-UK citizens. Check with your provider to find out how much your course will cost.</p>
+      <p> Find out more about <a href="/non-uk-teachers/fees-and-funding-for-non-uk-trainees">fees and financial support for non-UK trainee teachers</a>.</p>
 timed_financial_content:
   interested_subjects:
     default:
