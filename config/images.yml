@@ -213,12 +213,6 @@
     - "static/images/content/hero-images/dfe_lowther_room_6595--mobile.jpg"
     - "static/images/content/hero-images/dfe_lowther_room_6595--tablet.jpg"
 
-"static/images/content/hero-images/maths-1-1.jpg":
-  alt: "A maths teacher working alongside a pupil"
-  variants:
-    - "static/images/content/hero-images/maths-1-1--mobile.jpg"
-    - "static/images/content/hero-images/maths-1-1--tablet.jpg"
-
 "static/images/content/hero-images/def_ark_maths-3-9-0524-v1.jpg":
   alt: "A teacher at a pupil's desk"
   variants:
@@ -231,23 +225,9 @@
     - "static/images/content/hero-images/def_ark_maths-3-9-0524--mobile.jpg"
     - "static/images/content/hero-images/def_ark_maths-3-9-0524--tablet.jpg"
 
-"static/images/content/hero-images/maths-pythagoras2.jpg":
-  alt: "A maths teacher demonstrating maths theory to pupils"
-  variants:
-    - "static/images/content/hero-images/maths-pythagoras2--mobile.jpg"
-    - "static/images/content/hero-images/maths-pythagoras2--tablet.jpg"
 
-"static/images/content/hero-images/maths-volumes.jpg":
-  alt: "A maths teacher demonstrating volumes to pupils"
-  variants:
-    - "static/images/content/hero-images/maths-volumes--mobile.jpg"
-    - "static/images/content/hero-images/maths-volumes--tablet.jpg"
 
-"static/images/content/hero-images/maths-volumes2.jpg":
-  alt: "A maths teacher demonstrating volumes to pupils"
-  variants:
-    - "static/images/content/hero-images/maths-volumes2--mobile.jpg"
-    - "static/images/content/hero-images/maths-volumes2--tablet.jpg"
+
 
 "static/images/content/hero-images/d0fe07v2-1-jacob.jpg":
   alt: "A teacher talking to students in a studio"
@@ -261,17 +241,7 @@
     - "static/images/content/hero-images/0003--mobile.jpg"
     - "static/images/content/hero-images/0003--tablet.jpg"
 
-"static/images/content/hero-images/physics-oscilloscope.jpg":
-  alt: "A teacher using an oscilloscope to teach a physics lesson"
-  variants:
-    - "static/images/content/hero-images/physics-oscilloscope--mobile.jpg"
-    - "static/images/content/hero-images/physics-oscilloscope--tablet.jpg"
 
-"static/images/content/hero-images/physics-oscilloscope2.jpg":
-  alt: "A teacher using an oscilloscope to teach a physics lesson"
-  variants:
-    - "static/images/content/hero-images/physics-oscilloscope2--mobile.jpg"
-    - "static/images/content/hero-images/physics-oscilloscope2--tablet.jpg"
 
 "static/images/content/hero-images/rebrand-2026/hero-image.png":
   alt: ""
