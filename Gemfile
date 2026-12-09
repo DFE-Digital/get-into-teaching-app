@@ -96,8 +96,6 @@ gem "connection_pool", "< 3"
 
 gem "get_into_teaching_api_client_faraday", ">= 4.3.8", github: "DFE-Digital/get-into-teaching-api-ruby-client", require: "api/client"
 
-gem "redis"
-
 gem "govuk-components", "~> 6.6.0"
 gem "kaminari", "~> 1.2", ">= 1.2.2"
 gem "view_component", "4.15.0"
@@ -106,11 +104,6 @@ gem "google-api-client", ">= 0.53.0", require: false
 
 gem "net-smtp", ">= 0.3.3", require: false
 gem "rack-page_caching", github: "pkorenev/rack-page_caching", ref: "9ca404f"
-
-# NB: Do not update Sidekiq beyond version 6.5.5, as newer versions are incompatible
-# with the Redis instance we are using on AKS
-gem "sidekiq", ">= 6.5.5", "< 6.5.6"
-gem "sidekiq-cron"
 
 # Fix CVE errors
 gem "delegate", ">= 0.2.0"

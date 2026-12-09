@@ -1,7 +1,7 @@
 # ADR 0001: Move session management from Redis to a Rails-native session store
 
 - **Status:** Accepted. Sessions were moved in #5301; `Rails.cache` and the API client HTTP cache were moved to Solid Cache in a follow-up change.
-- **Scope:** Rails session storage (`_dfe_session`) and the Rails cache stores (`Rails.cache` and the API client HTTP cache). Sidekiq's use of Redis is out of scope.
+- **Scope:** Rails session storage (`_dfe_session`) and the Rails cache stores (`Rails.cache` and the API client HTTP cache). Sidekiq's use of Redis was out of scope; Sidekiq and the application's use of Redis were later removed (see [ADR 0002](0002-solid-queue.md)), so statements below that Redis is still required by Sidekiq are historical.
 
 ## Context
 

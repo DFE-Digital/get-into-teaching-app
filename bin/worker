@@ -1,10 +1,4 @@
 #!/usr/bin/env ruby
 
-require_relative "../config/queue_backend"
-
-if QueueBackend.adapter == :solid_queue
-  ENV["DB_POOL"] ||= "7"
-  exec File.expand_path("jobs", __dir__), *ARGV
-else
-  exec "bundle", "exec", "sidekiq", "-C", "config/sidekiq.yml", *ARGV
-end
+ENV["DB_POOL"] ||= "7"
+exec File.expand_path("jobs", __dir__), *ARGV

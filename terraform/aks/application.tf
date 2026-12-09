@@ -16,19 +16,16 @@ module "application_configuration" {
   is_rails_application = true
 
   config_variables = {
-    PGSSLMODE           = local.postgres_ssl_mode
-    BIGQUERY_DATASET    = var.dataset_name
-    BIGQUERY_PROJECT_ID = "get-into-teaching"
-    BIGQUERY_TABLE_NAME = "events"
-    JOB_QUEUE_ADAPTER   = var.job_queue_adapter
+    PGSSLMODE                = local.postgres_ssl_mode
+    BIGQUERY_DATASET         = var.dataset_name
+    BIGQUERY_PROJECT_ID      = "get-into-teaching"
+    BIGQUERY_TABLE_NAME      = "events"
     BIGQUERY_AIRBYTE_DATASET = var.airbyte_enabled ? local.gcp_dataset_name : null
     AIRBYTE_SERVER_URL       = var.airbyte_enabled ? local.airbyte_server_url : null
     BIGQUERY_POLICY_TAGS     = var.airbyte_enabled ? "{\"hidden\":\"projects/${local.gcp_project_id}/locations/${local.gcp_region}/taxonomies/${local.gcp_taxonomy_id}/policyTags/${local.gcp_policy_tag_id}\"}" : null
   }
   secret_variables = {
-    DATABASE_URL    = module.postgres.url
-    REDIS_URL       = module.redis-cache.url
-    REDIS_CACHE_URL = var.deploy_redis_cache ? module.redis-cache-store[0].url : module.redis-cache.url
+    DATABASE_URL = module.postgres.url
     # below added from paas config
     HTTPAUTH_PASSWORD = module.infrastructure_secrets.map.HTTP-PASSWORD,
     HTTPAUTH_USERNAME = module.infrastructure_secrets.map.HTTP-USERNAME,
