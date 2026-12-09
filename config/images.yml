@@ -90,12 +90,12 @@
     - "static/images/content/hero-images/geography--mobile.jpg"
     - "static/images/content/hero-images/geography--tablet.jpg"
 
-"static/images/content/hero-images/geography2.jpg":
-  # A teacher interacting with children in a geography lesson
-  alt: ""
+"static/images/content/hero-images/bella.jpg":
+  # Art teacher speaking to a class
+  alt: "Art teacher speaking to a class"
   variants:
-    - "static/images/content/hero-images/geography2--mobile.jpg"
-    - "static/images/content/hero-images/geography2--tablet.jpg"
+    - "static/images/content/hero-images/bella--mobile.jpg"
+    - "static/images/content/hero-images/bella--tablet.jpg"
 
 "static/images/content/hero-images/science.jpg":
   # A teacher with two students doing a science experiment
