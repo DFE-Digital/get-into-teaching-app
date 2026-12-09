@@ -61,9 +61,9 @@ Solid Queue worker, dispatcher and scheduler were verified with
 `bin/rails queue:status`. Sidekiq, its Redis initializer, the Redis healthcheck
 field and the old schedule have since been removed from the application.
 
-Redis infrastructure (the `redis-cache` and `redis-cache-store` Terraform
-modules, `deploy_redis_cache`) is not used by the application and is not
-removed by this change. Remove it only in a separately approved change.
+Terraform no longer declares the Redis infrastructure (`redis-cache` and
+`redis-cache-store` modules, previously controlled by `deploy_redis_cache`).
+Applying this change destroys those Redis resources.
 
 Rollback to Sidekiq is no longer possible by configuration: it requires
 restoring the removed code, gems and schedule from version control and
