@@ -1,7 +1,7 @@
 # ADR 0001: Move session management from Redis to a Rails-native session store
 
 - **Status:** Accepted. Sessions were moved in #5301; `Rails.cache` and the API client HTTP cache were moved to Solid Cache in a follow-up change.
-- **Scope:** Rails session storage (`_dfe_session`) and the Rails cache stores (`Rails.cache` and the API client HTTP cache). Sidekiq's use of Redis is out of scope.
+- **Scope:** Rails session storage (`_dfe_session`) and the Rails cache stores (`Rails.cache` and the API client HTTP cache). Sidekiq's use of Redis was out of scope; Sidekiq and the application's use of Redis were later removed (see [ADR 0002](0002-solid-queue.md)), so statements below that Redis is still required by Sidekiq are historical.
 
 ## Context
 
@@ -32,7 +32,7 @@ Replace Redis-backed sessions with Rails' built-in **`:cache_store` session stor
 The subsequent queue migration is covered by [ADR 0002](0002-solid-queue.md).
 Sidekiq and Redis remain available until its staged cutover and draining complete.
 
-In production, `config.cache_store` (namespace `GIT`) and the API client HTTP cache (`config.x.api_client_cache_store`, namespace `GIT-API`) also use Solid Cache instead of `:redis_cache_store`. They share `solid_cache_entries` and its `max_age`/`max_size` limits with sessions, so cache pressure can evict sessions. Both use `ActiveSupport::Cache::NamespacedSolidCacheStore` (`lib/active_support/cache/`), whose `clear` only deletes its own namespace: `SolidCache::Store#clear` truncates the whole table, and the API client clears its HTTP cache on every teaching event POST/PUT, which would otherwise log every user out. Redis is still required by Sidekiq, so the `redis` gem, the `REDIS` pool and the `Healthcheck` Redis check remain. The separate Redis cache instance in Terraform (`redis-cache-store`, `deploy_redis_cache`) is no longer used by the app and can be removed.
+In production, `config.cache_store` (namespace `GIT`) and the API client HTTP cache (`config.x.api_client_cache_store`, namespace `GIT-API`) also use Solid Cache instead of `:redis_cache_store`. They share `solid_cache_entries` and its `max_age`/`max_size` limits with sessions, so cache pressure can evict sessions. Both use `ActiveSupport::Cache::NamespacedSolidCacheStore` (`lib/active_support/cache/`), whose `clear` only deletes its own namespace: `SolidCache::Store#clear` truncates the whole table, and the API client clears its HTTP cache on every teaching event POST/PUT, which would otherwise log every user out. At the time of this update, Redis was still required by Sidekiq, so the `redis` gem, the `REDIS` pool and the `Healthcheck` Redis check remained. Sidekiq and all Redis dependencies were subsequently removed from the application; the separate Redis cache instance in Terraform (`redis-cache-store`, `deploy_redis_cache`) was not used by the app and is now scheduled for removal.
 
 ## Rationale and consequences
 

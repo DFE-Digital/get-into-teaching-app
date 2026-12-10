@@ -9,9 +9,8 @@ analytics payloads: database and backup access/retention rules apply. Queue mode
 are excluded from DfE Analytics; exclude these tables from any external Airbyte
 replication/publication before cutover too.
 
-Development uses Solid Queue by default. Other environments retain Sidekiq until
-`JOB_QUEUE_ADAPTER=solid_queue` is explicitly selected. Only `sidekiq` and
-`solid_queue` are accepted. Tests use Active Job's test adapter.
+Solid Queue is the only Active Job backend in every environment. Tests use
+Active Job's test adapter.
 
 `bin/worker` starts the selected backend. For Solid Queue it sets `DB_POOL=7`
 unless overridden and executes `bin/jobs`, which starts one worker process with
@@ -53,45 +52,22 @@ requirements before cutover. Failures are retained for investigation, not
 silently deleted. Agree a retention limit and an owner for reviewing/retrying/
 discarding failed analytics work before production enablement.
 
-## Deployment and cutover
+## Cutover history and remaining cleanup
 
-1. Deploy this preparation release with the default Terraform
-   `job_queue_adapter = "sidekiq"`. `db:prepare` creates queue tables before web
-   and workers start. Both Redis resources, Sidekiq dependencies and old schedule
-   configuration intentionally remain available.
-   Database tasks skip the Redis startup ping, so unavailable Redis cannot block
-   schema preparation. Normal Sidekiq-backed application startup still checks
-   Redis; this exception does not fix a Redis outage for existing Sidekiq workers.
-2. Inventory Sidekiq queues, busy jobs, scheduled jobs, retry/dead sets and actual
-   recurring registrations. Confirm DB capacity, connection budget and shutdown
-   grace. Rehearse on a non-production environment, including delayed jobs.
-3. Validate with `JOB_QUEUE_ADAPTER=solid_queue DB_POOL=7 bin/jobs check`.
-   Temporarily start a Solid Queue worker with `bin/jobs --skip-recurring` and
-   the same environment/image/identity before changing producers. Keep recurring
-   scheduling disabled until step 4. Check heartbeats/logs and exercise a harmless
-   job. Do not execute real production analytics from a local smoke test.
-4. Choose a controlled producer pause/drain or a temporary drain-only Sidekiq
-   deployment using the old image. Disable Sidekiq recurring registration before
-   enabling the equivalent Solid Queue scheduler. A normal rolling update of the
-   sole worker is not a drain mechanism.
-5. Set Terraform `job_queue_adapter = "solid_queue"` for the chosen environment.
-   This changes both producer and worker selection. Apply only after reviewing
-   the plan and coordinating old/new worker overlap. Keep draining Redis on the
-   old backend. Scheduled and retry sets must also be drained or deliberately
-   migrated with original queue/timing; ready queues being empty is insufficient.
-   Reconcile dead jobs and follow-on work created by draining jobs.
-6. Check actual completion of the deploy-triggered `TrackPageModificationsJob`,
-   analytics delivery, delayed retries, nightly scheduling, cleanup and DB load.
-   The deploy action still uses `perform_later`; no payload change is required.
-7. After observation and full work reconciliation, remove the compatibility
-   selector, Sidekiq/Redis gems and initializers, Redis healthcheck fields, old
-   schedules and local Redis service. Remove Redis infrastructure only in a
-   separately approved change; no Redis resource is destroyed by this release.
+The environments were moved from Sidekiq to Solid Queue in stages. For each,
+the Sidekiq queues, busy jobs, scheduled, retry and dead sets and recurring
+registrations were inventoried and reconciled before the switch, then the
+Solid Queue worker, dispatcher and scheduler were verified with
+`bin/rails queue:status`. Sidekiq, its Redis initializer, the Redis healthcheck
+field and the old schedule have since been removed from the application.
 
-Rollback requires coordinated producer and worker changes, not just reverting
-code. Stop new Solid Queue enqueueing, drain or deliberately replay outstanding
-Solid Queue jobs, then select Sidekiq again. Preserve both backends' data and
-avoid replaying already-completed side effects. Keep queue tables on rollback.
+Terraform no longer declares the Redis infrastructure (`redis-cache` and
+`redis-cache-store` modules, previously controlled by `deploy_redis_cache`).
+Applying this change destroys those Redis resources.
+
+Rollback to Sidekiq is no longer possible by configuration: it requires
+restoring the removed code, gems and schedule from version control and
+coordinating producers and workers. Do not truncate or drop queue tables.
 
 ## Monitoring and recovery
 

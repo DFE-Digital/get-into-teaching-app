@@ -62,8 +62,8 @@
     }
   },
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
-  // 2222: SSH, 3000: web app, 5432: Postgres, 6379: Redis.
-  "forwardPorts": [2222, 3000, 5432, 6379],
+  // 2222: SSH, 3000: web app, 5432: Postgres.
+  "forwardPorts": [2222, 3000, 5432],
   "portsAttributes": {
     "3000": {
       "label": "Get Into Teaching (web)",
@@ -71,10 +71,6 @@
     },
     "5432": {
       "label": "Postgres",
-      "onAutoForward": "silent"
-    },
-    "6379": {
-      "label": "Redis",
       "onAutoForward": "silent"
     },
     "2222": {
