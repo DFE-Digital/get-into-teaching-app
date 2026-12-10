@@ -109,11 +109,6 @@ variable "worker_replicas" {
 
 variable "postgres_version" { default = 17 }
 
-variable "deploy_redis_cache" {
-  default     = false
-  description = "Deploy a separate Redis instance for caching (production only)"
-}
-
 variable "pg_airbyte_enabled" {
   description = "Enable Airbyte integration for Postgres"
   default     = false

@@ -49,7 +49,7 @@ module "application_configuration" {
 # Terraform waits for this to complete before starting web_application and worker_application
 module "migrations" {
   source     = "./vendor/modules/aks//aks/job_configuration"
-  depends_on = [module.postgres, module.redis-cache]
+  depends_on = [module.postgres]
 
   namespace    = var.namespace
   environment  = local.environment
