@@ -4,7 +4,7 @@
     "@babel/preset-env": "^7.27.1",
     "@fortawesome/fontawesome-free": "^7.3.1",
     "@hotwired/stimulus": "^3.2.2",
-    "@sentry/browser": "^10.17.0",
+    "@sentry/browser": "^11.20.0",
     "accessible-autocomplete": "^3.0.1",
     "dayjs": "^1.11.20",
     "dfe-autocomplete": "github:DFE-Digital/dfe-autocomplete",
