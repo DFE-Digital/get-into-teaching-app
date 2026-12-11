@@ -168,8 +168,8 @@
     - "static/images/content/hero-images/0030--tablet.jpg"
 
 "static/images/content/hero-images/0031.jpg":
-  # A teacher walking down a school corridor.
-  alt: ""
+  # Three teachers walking down a school corridor.
+  alt: "Three teachers walking down a school corridor"
   variants:
     - "static/images/content/hero-images/0031--mobile.jpg"
     - "static/images/content/hero-images/0031--tablet.jpg"
