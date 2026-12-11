@@ -79,7 +79,7 @@ $ukraine-visas$
 
 Most teacher training courses in England are fee-paying. This means you will need to pay tuition fees to train.
 
-You will need a Student visa if you’re on a fee-paying course. Your Student visa must be sponsored by your teacher training provider. 
+You will need a Student visa if you’re on a fee-paying course. Your Student visa must be sponsored by your teacher training provider and approved by [UK Visas and Immigration](https://www.gov.uk/government/organisations/uk-visas-and-immigration) (UKVI). UKVI may invite you to an interview as part of the approval process.
 
 Find out more about [studying in the UK on a Student visa](https://www.gov.uk/student-visa).
 
@@ -91,7 +91,7 @@ $refugees-asylum-seekers$
 
 Some teacher training courses in England are salaried. This means you [work and earn a salary while you train](/funding-and-support/salaried-teacher-training). 
 
-You will need a Skilled Worker visa if you are on a salaried training course. Your Skilled Worker visa must be sponsored by the school employing you. 
+You will need a Skilled Worker visa if you are on a salaried training course. Your Skilled Worker visa must be sponsored by the school employing you and approved by UKVI. UKVI may invite you to an interview as part of the approval process. 
 
 Places on these courses are limited and some salaried courses also charge fees. 
 

@@ -50,14 +50,9 @@ Support may include:
 
 ## Teacher training fees
 
-Teacher training fees for non-UK citizens vary between training providers.
+Teacher training fees for non-UK citizens depend on the training provider.
 
-Fees cost:
-
-* an average of $fees_pgitt_internationalaverage$
-* a maximum of about $fees_pgitt_internationalmaxfulltime$
-
-Most non-UK candidates will not be eligible for financial support to help with fees.
+Most non-UK candidates will not be eligible for financial support to help with fees, so you should always check how much these will cost before you decide on a course.
 
 $refugees-asylum-seekers$
 

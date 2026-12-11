@@ -97,7 +97,9 @@ You do not need classroom experience to train to teach in England.
 
 ### Fee-paying teacher training courses 
 
-A [fee-paying teacher training course](/non-uk-teachers/fees-and-funding-for-non-uk-trainees) means you pay tuition fees for your training. Tuition fees are set by providers and cost $fees_pgitt_internationalaverage$ on average per year. 
+A [fee-paying teacher training course](/non-uk-teachers/fees-and-funding-for-non-uk-trainees) means you pay tuition fees for your training. Tuition fees are set by training providers and are usually higher for non-UK citizens. 
+
+Check with your provider to find out how much your course will cost.
 
 You may be able to get financial support for fee-paying courses, depending on your immigration status.  
 
