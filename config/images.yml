@@ -21,6 +21,12 @@
     - "static/images/content/hero-images/teacher3--mobile.jpg"
     - "static/images/content/hero-images/teacher3--tablet.jpg"
 
+"static/images/content/hero-images/teacher.jpg":
+  alt: "A teacher helping pupils with their work"
+  variants:
+    - "static/images/content/hero-images/teacher--mobile.jpg"
+    - "static/images/content/hero-images/teacher--tablet.jpg"
+
 "static/images/content/hero-images/english.jpg":
   # A teacher in an english lesson
   alt: "a teacher in an english lesson"
@@ -84,12 +90,12 @@
     - "static/images/content/hero-images/geography--mobile.jpg"
     - "static/images/content/hero-images/geography--tablet.jpg"
 
-"static/images/content/hero-images/geography2.jpg":
-  # A teacher interacting with children in a geography lesson
-  alt: ""
+"static/images/content/hero-images/bella.jpg":
+  # Art teacher speaking to a class
+  alt: "Art teacher speaking to a class"
   variants:
-    - "static/images/content/hero-images/geography2--mobile.jpg"
-    - "static/images/content/hero-images/geography2--tablet.jpg"
+    - "static/images/content/hero-images/bella--mobile.jpg"
+    - "static/images/content/hero-images/bella--tablet.jpg"
 
 "static/images/content/hero-images/science.jpg":
   # A teacher with two students doing a science experiment
@@ -162,8 +168,8 @@
     - "static/images/content/hero-images/0030--tablet.jpg"
 
 "static/images/content/hero-images/0031.jpg":
-  # A teacher walking down a school corridor.
-  alt: ""
+  # Three teachers walking down a school corridor.
+  alt: "Three teachers walking down a school corridor"
   variants:
     - "static/images/content/hero-images/0031--mobile.jpg"
     - "static/images/content/hero-images/0031--tablet.jpg"
@@ -201,89 +207,33 @@
     - "static/images/content/hero-images/0037--mobile.jpg"
     - "static/images/content/hero-images/0037--tablet.jpg"
 
-"static/images/content/hero-images/art-digital-painting.jpg":
-  alt: "An art teacher showing a pupil how to use digital art software on a computer"
+"static/images/content/hero-images/dfe_lowther_room_6595.jpg":
+  alt: "Pupils in an art lesson putting their hands up"
   variants:
-    - "static/images/content/hero-images/art-digital-painting--mobile.jpg"
-    - "static/images/content/hero-images/art-digital-painting--tablet.jpg"
+    - "static/images/content/hero-images/dfe_lowther_room_6595--mobile.jpg"
+    - "static/images/content/hero-images/dfe_lowther_room_6595--tablet.jpg"
 
-"static/images/content/hero-images/art-easels.jpg":
-  alt: "An art teacher showing pupils how to paint a bowl of fruit"
+"static/images/content/hero-images/def_ark_maths-3-9-0524-v1.jpg":
+  alt: "A teacher at a pupil's desk"
   variants:
-    - "static/images/content/hero-images/art-easels--mobile.jpg"
-    - "static/images/content/hero-images/art-easels-painting--tablet.jpg"
+    - "static/images/content/hero-images/def_ark_maths-3-9-0524-v1--mobile.jpg"
+    - "static/images/content/hero-images/def_ark_maths-3-9-0524-v1--tablet.jpg"
 
-"static/images/content/hero-images/maths-1-1.jpg":
-  alt: "A maths teacher working alongside a pupil"
-  variants:
-    - "static/images/content/hero-images/maths-1-1--mobile.jpg"
-    - "static/images/content/hero-images/maths-1-1--tablet.jpg"
 
-"static/images/content/hero-images/maths-1-1-2.jpg":
-  alt: "A maths teacher working alongside a pupil"
-  variants:
-    - "static/images/content/hero-images/maths-1-1-2--mobile.jpg"
-    - "static/images/content/hero-images/maths-1-1-2--tablet.jpg"
 
-"static/images/content/hero-images/maths-pythagoras.jpg":
-  alt: "A maths teacher demonstrating maths theory to pupils"
+"static/images/content/hero-images/d0fe07v2-1-jacob.jpg":
+  alt: "A teacher talking to students in a studio"
   variants:
-    - "static/images/content/hero-images/maths-pythagoras--mobile.jpg"
-    - "static/images/content/hero-images/maths-pythagoras--tablet.jpg"
+    - "static/images/content/hero-images/d0fe07v2-1-jacob--mobile.jpg"
+    - "static/images/content/hero-images/d0fe07v2-1-jacob--tablet.jpg"
 
-"static/images/content/hero-images/maths-pythagoras2.jpg":
-  alt: "A maths teacher demonstrating maths theory to pupils"
+"static/images/content/hero-images/0003.jpg":
+  alt: "Two teachers having a conversation in the staff room"
   variants:
-    - "static/images/content/hero-images/maths-pythagoras2--mobile.jpg"
-    - "static/images/content/hero-images/maths-pythagoras2--tablet.jpg"
+    - "static/images/content/hero-images/0003--mobile.jpg"
+    - "static/images/content/hero-images/0003--tablet.jpg"
 
-"static/images/content/hero-images/maths-volumes.jpg":
-  alt: "A maths teacher demonstrating volumes to pupils"
-  variants:
-    - "static/images/content/hero-images/maths-volumes--mobile.jpg"
-    - "static/images/content/hero-images/maths-volumes--tablet.jpg"
 
-"static/images/content/hero-images/maths-volumes2.jpg":
-  alt: "A maths teacher demonstrating volumes to pupils"
-  variants:
-    - "static/images/content/hero-images/maths-volumes2--mobile.jpg"
-    - "static/images/content/hero-images/maths-volumes2--tablet.jpg"
-
-"static/images/content/hero-images/music-ukuleles.jpg":
-  alt: "A music teacher with pupils showing them how to play a ukelele"
-  variants:
-    - "static/images/content/hero-images/music-ukuleles--mobile.jpg"
-    - "static/images/content/hero-images/music-ukuleles--tablet.jpg"
-
-"static/images/content/hero-images/peer-to-peer-collaboration.jpg":
-  alt: "Two teachers having a conversation"
-  variants:
-    - "static/images/content/hero-images/peer-to-peer-collaboration--mobile.jpg"
-    - "static/images/content/hero-images/peer-to-peer-collaboration--tablet.jpg"
-
-"static/images/content/hero-images/peer-to-peer-guidance.jpg":
-  alt: "Two teachers having a conversation"
-  variants:
-    - "static/images/content/hero-images/peer-to-peer-guidance--mobile.jpg"
-    - "static/images/content/hero-images/peer-to-peer-guidance--tablet.jpg"
-
-"static/images/content/hero-images/physics-oscilloscope.jpg":
-  alt: "A teacher using an oscilloscope to teach a physics lesson"
-  variants:
-    - "static/images/content/hero-images/physics-oscilloscope--mobile.jpg"
-    - "static/images/content/hero-images/physics-oscilloscope--tablet.jpg"
-
-"static/images/content/hero-images/physics-oscilloscope2.jpg":
-  alt: "A teacher using an oscilloscope to teach a physics lesson"
-  variants:
-    - "static/images/content/hero-images/physics-oscilloscope2--mobile.jpg"
-    - "static/images/content/hero-images/physics-oscilloscope2--tablet.jpg"
-
-"static/images/content/hero-images/physics-van-de-graaff.jpg":
-  alt: "A teacher using an van de graaff machine to teach a physics lesson"
-  variants:
-    - "static/images/content/hero-images/physics-van-de-graaff--mobile.jpg"
-    - "static/images/content/hero-images/physics-van-de-graaff--tablet.jpg"
 
 "static/images/content/hero-images/rebrand-2026/hero-image.png":
   alt: ""
@@ -332,9 +282,9 @@
 "static/images/content/homepage/directory2.jpg":
   # a teacher with a group of students.
   alt: ""
-"static/images/content/homepage/directory3.jpg":
-  # A member of the events team at an event
-  alt: ""
+"static/images/content/homepage/dfe_ark_common_room_500x333.jpg":
+  # Two teachers having a conversation in the staff room
+  alt: "Two teachers having a conversation in the staff room"
 "static/images/content/homepage/directory4.jpg":
   # A language teacher talking to pupils in a classroom.
   alt: ""

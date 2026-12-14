@@ -460,6 +460,11 @@ $mobile-cutoff: 800px;
 		}
 	}
 
+	&.anchor-image-centre picture img {
+		-o-object-position: 50% 50%;
+		object-position: 50% 50%;
+	}
+
 	img {
 		aspect-ratio: 16/9;
 		width: 100%;
