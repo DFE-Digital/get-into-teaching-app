@@ -50,9 +50,9 @@ Support may include:
 
 ## Teacher training fees
 
-Teacher training fees for non-UK citizens depend on the training provider.
+Most non-UK citizens will not be eligible for financial support to help with fees. Teacher training fees vary depending on the training provider, and are usually higher for non-UK citizens. 
 
-Most non-UK candidates will not be eligible for financial support to help with fees, so you should always check how much these will cost before you decide on a course.
+Check with your training provider to find out how much your course will cost before choosing a course.
 
 $refugees-asylum-seekers$
 
