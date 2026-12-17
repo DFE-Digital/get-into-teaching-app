@@ -84,8 +84,7 @@ $teachvacancies$
 
 If you need a Skilled Worker visa to work in the UK, then you will need to apply for teaching jobs that offer visa sponsorship. This means you will be sponsored by an employer, such as the school where you will work and which has given you an official job offer.  
 
-When you have a confirmed job offer, you will be able to [apply for a Skilled Worker visa](https://www.gov.uk/skilled-worker-visa). 
-
+When you have a confirmed job offer, you will be able to [apply for a Skilled Worker visa](https://www.gov.uk/skilled-worker-visa). Your visa will need to be approved by [UK Visas and Immigration (UKVI)](https://www.gov.uk/government/organisations/uk-visas-and-immigration). UKVI may invite you to an interview as part of the approval process.
 
 ### Salary requirements for a Skilled Worker visa
 
