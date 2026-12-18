@@ -17,7 +17,10 @@ RUN apk update
 
 RUN apk add --no-cache \
   "procps-ng=4.0.5-r0" \
-  "libwebp"
+  "libwebp" \
+  "busybox>=1.37.0-r34" \
+  "busybox-binsh>=1.37.0-r34" \
+  "ssl_client>=1.37.0-r34"
 
 RUN apk add --no-cache build-base tzdata shared-mime-info nodejs npm yarn git \
         libffi-dev yaml-dev \
@@ -99,7 +102,10 @@ RUN apk add --no-cache tzdata shared-mime-info postgresql-libs postgresql-dev li
 
 RUN apk add --no-cache \
   "procps-ng=4.0.5-r0" \
-  "libwebp"
+  "libwebp" \
+  "busybox>=1.37.0-r34" \
+  "busybox-binsh>=1.37.0-r34" \
+  "ssl_client>=1.37.0-r34"
 
 COPY --from=release-build --chown=appuser:appgroup /app /app
 COPY --from=release-build --chown=appuser:appgroup /usr/local/bundle/ /usr/local/bundle/
