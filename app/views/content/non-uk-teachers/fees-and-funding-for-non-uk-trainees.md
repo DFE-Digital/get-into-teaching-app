@@ -44,7 +44,7 @@ If one of the following applies to you, you may be able to get some support:
 
 Support may include: 
 
-* a reduction in fees to the home fee rate paid by UK applicants (set at a maximum of $fees_pgitt_domesticfulltime$) – if you’re eligible, this fee will be the same for all courses offered by training providers 
+* a reduction in fees to the home fee rate paid by UK applicants (set at a maximum of $fees_pgitt_domesticfulltime2027$ for the $finance_loannextacademicyear$) – if you’re eligible, this fee will be the same for all courses offered by training providers 
 
 * student loans to help with tuition fees and living costs
 
