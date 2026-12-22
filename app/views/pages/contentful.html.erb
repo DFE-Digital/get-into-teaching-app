@@ -1,4 +1,5 @@
-<% if @contentful_preview %>
-  <%= tag.p("Contentful draft preview - this content may not be published.", class: "content-alert", role: "note") %>
+<%# Subject layouts render CMS fields inside their shared content partials. %>
+<% unless @contentful_page.is_a?(Cms::SubjectPage) %>
+  <%= render "pages/contentful_preview" if @contentful_preview %>
+  <%= cms_markdown(@contentful_page.body) %>
 <% end %>
-<%= sanitize Kramdown::Document.new(@contentful_page.body, toc_levels: 1..2).to_html %>

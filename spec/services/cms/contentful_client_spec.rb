@@ -50,4 +50,66 @@ describe Cms::ContentfulClient do
     expect { described_class.new(preview: true) }.to raise_error(KeyError)
     expect(ENV).not_to have_received(:fetch).with("CONTENTFUL_DELIVERY_TOKEN")
   end
+
+  context "with a subject page" do
+    let(:path) { "/life-as-a-teacher/explore-subjects/physics" }
+    let(:payload) { JSON.parse(File.read(Rails.root.join("spec/fixtures/files/contentful/physics.json"))) }
+    let(:entry) { payload.fetch("items").first }
+
+    it "queries the subject content type and maps its structured sections" do
+      entry["fields"]["body"] = "Legacy body must not replace the curriculum"
+      request = stub_request(:get, "https://cdn.contentful.com/spaces/test-space/environments/test-environment/entries")
+        .with(query: query.merge("content_type" => "subjectPage", "include" => "1"), headers: { "Authorization" => "Bearer delivery-token" })
+        .to_return(body: payload.to_json, headers: { "Content-Type" => "application/json" })
+
+      page = described_class.new.find_page(path)
+
+      expect(page).to be_a(Cms::SubjectPage)
+      expect(page.body).to include("national curriculum for physics")
+      expect(page.body).not_to include("Legacy body")
+      expect(page.why_teach).to include("artificial intelligence")
+      expect(page.introduction).to include("smallest particle")
+      expect(request).to have_been_requested
+    end
+
+    it "fails explicitly if a required subject section is absent" do
+      entry["fields"].delete("whyTeach")
+      stub_request(:get, "https://cdn.contentful.com/spaces/test-space/environments/test-environment/entries")
+        .with(query: query.merge("content_type" => "subjectPage", "include" => "1"))
+        .to_return(body: payload.to_json, headers: { "Content-Type" => "application/json" })
+
+      expect { described_class.new.find_page(path) }.to raise_error(KeyError, /whyTeach/)
+    end
+
+    context "with English linked sections" do
+      let(:path) { "/life-as-a-teacher/explore-subjects/english" }
+      let(:payload) { JSON.parse(File.read(Rails.root.join("spec/fixtures/files/contentful/english.json"))) }
+
+      before do
+        stub_request(:get, "https://cdn.contentful.com/spaces/test-space/environments/test-environment/entries")
+          .with(query: query.merge("content_type" => "subjectPage", "include" => "1"))
+          .to_return(body: ->(_request) { payload.to_json }, headers: { "Content-Type" => "application/json" })
+      end
+
+      it "resolves included sections for the shared subject model" do
+        page = described_class.new.find_page(path)
+
+        expect(page.curriculum_sections.first.heading).to eq("Teaching media studies")
+        expect(page.curriculum_sections.first.body).to include("train as a media studies teacher")
+        expect(page.additional_sections).to be_empty
+      end
+
+      it "fails explicitly if a referenced section is unpublished or missing" do
+        payload.delete("includes")
+
+        expect { described_class.new.find_page(path) }.to raise_error(Cms::SubjectPage::UnresolvedSection, /english-media-studies/)
+      end
+
+      it "rejects references to an unsupported content type" do
+        payload.fetch("includes").fetch("Entry").first["sys"]["contentType"]["sys"]["id"] = "contentPage"
+
+        expect { described_class.new.find_page(path) }.to raise_error(Cms::SubjectPage::UnresolvedSection, /Expected subjectSection/)
+      end
+    end
+  end
 end

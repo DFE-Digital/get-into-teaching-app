@@ -30,12 +30,13 @@ module Cms
     end
 
     def find_page(path)
+      subject_page = Cms::Routing.subject_page?(path)
       response = @connection.get(
         @entries_path,
         {
-          "content_type" => "contentPage",
+          "content_type" => subject_page ? "subjectPage" : "contentPage",
           "fields.path" => path,
-          "include" => 0,
+          "include" => subject_page ? 1 : 0,
           "limit" => 2,
         },
       )
@@ -45,7 +46,11 @@ module Cms
       raise PageNotFound, "No published Contentful page for #{path}" if entries.empty?
       raise DuplicatePath, "Multiple Contentful pages for #{path}" if entries.length > 1
 
-      Cms::Page.new(entries.first)
+      if subject_page
+        Cms::SubjectPage.new(entries.first, includes: response.body.fetch("includes", {}))
+      else
+        Cms::Page.new(entries.first)
+      end
     end
   end
 end

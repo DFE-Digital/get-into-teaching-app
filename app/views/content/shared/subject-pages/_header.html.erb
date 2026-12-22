@@ -1,11 +1,23 @@
 <%
   timed_title_paragraph = @front_matter.dig("timed_financial_content", "title_paragraph")
-  title_paragraph = if timed_title_paragraph
+  title_paragraph = if @contentful_page.is_a?(Cms::SubjectPage)
+                      @contentful_page.introduction
+                    elsif timed_title_paragraph
                       render(Content::ComponentInjector.new("timed_financial_content", timed_title_paragraph).component)
                     else
                       @front_matter["title_paragraph"]
                     end
+  timed_funding_paragraph = @front_matter.dig("timed_financial_content", "funding_paragraph")
+  if timed_funding_paragraph
+    funding_paragraph = render(Content::ComponentInjector.new("timed_financial_content", timed_funding_paragraph).component)
+    title_paragraph = [title_paragraph, funding_paragraph].join("\n\n")
+  end
 %>
+<% if @contentful_preview %>
+  <div class="container">
+    <%= render "pages/contentful_preview" %>
+  </div>
+<% end %>
 <%= render Content::LandingHeroComponent.new(
   title: @front_matter["title"],
   title_paragraph: title_paragraph,

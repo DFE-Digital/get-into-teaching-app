@@ -145,6 +145,11 @@ private
       @front_matter = TemplateHandlers::Markdown.global_front_matter
         .deep_merge(@page.frontmatter.to_h.deep_stringify_keys)
         .merge(@contentful_page.frontmatter)
+      if @contentful_page.is_a?(Cms::SubjectPage)
+        @front_matter["content"] = @front_matter.fetch("content").map do |partial|
+          partial == "content#{@page.path}/article" ? "content/shared/subject-pages/article" : partial
+        end
+      end
       breadcrumb @front_matter["heading"] || @front_matter["title"], @page.path
       response.headers["Cache-Control"] = "no-store" unless @contentful_preview
       render template: "pages/contentful", layout: page_layout

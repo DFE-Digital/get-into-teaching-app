@@ -63,9 +63,10 @@ CONTENTFUL_ENVIRONMENT=master
 CONTENTFUL_DELIVERY_TOKEN=your-delivery-token
 ```
 
-The allowlist in `app/models/cms/routing.rb` initially contains only
+The standard-page allowlist in `app/models/cms/routing.rb` contains
 `/life-as-a-teacher/pay-and-benefits/teachers-pension-scheme`. The entry must use
-the `contentPage` content type and have a matching `path` field.
+the `contentPage` content type and have a matching `path` field. Subject pages
+have a separate opt-in flag, described below.
 
 Rails retains the local page's layout, ancestor breadcrumbs and shared promos.
 Contentful supplies its title, heading, description, noindex flag and Markdown
@@ -79,6 +80,100 @@ still affect freshness. A missing published entry returns a logged 404, while AP
 errors propagate to the normal error handling. Neither falls back to Markdown.
 Set `CONTENTFUL_ENABLED=false` and restart Rails to deliberately roll back.
 For deployment, store the delivery token in Azure Key Vault.
+
+### Subject pages
+
+Physics and English use the same CMS model and shared Rails article template.
+Create a second content type with
+API ID `subjectPage` and the following field IDs. Use `internalName` as its entry
+display field.
+
+| Field ID | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `internalName` | Short text | Yes | Editor-facing name |
+| `path` | Short text | Yes | Unique full site-relative path |
+| `title` | Short text | Yes | Page title and hero heading |
+| `heading` | Short text | No | Breadcrumb label, falling back to title |
+| `description` | Short text | Yes | SEO description |
+| `noindex` | Boolean | No | Defaults to false |
+| `introduction` | Long text | Yes | Plain-text hero introduction, excluding funding |
+| `whyTeach` | Long text | Yes | Markdown beneath "Why teach [subject]" |
+| `pupilFutures` | Long text | Yes | Markdown beneath "Shape your pupils' futures" |
+| `curriculum` | Long text | Yes | Markdown beneath "What you'll teach" |
+| `degreeExamples` | Long text | Yes | Subject-specific degree guidance |
+| `curriculumSections` | References, many | No | Ordered `subjectSection` entries after the curriculum |
+| `additionalSections` | References, many | No | Ordered `subjectSection` entries after funding |
+
+Keep fields non-localised for the spike. Use Markdown editors for the section
+fields except `introduction`. Fields contain prose, lists and links, not Rails
+component placeholders or partial paths. Rails supplies the common section
+headings; optional section headings come from Contentful.
+Subject pages use the Contentful field ID `curriculum` for their curriculum
+Markdown. Standard `contentPage` entries and `subjectSection` entries still use
+`body`.
+
+Create a content type with API ID `subjectSection` for optional sections:
+
+| Field ID | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `key` | Short text | Yes | Stable section identifier |
+| `heading` | Short text | Yes | Section heading; use as the entry display field |
+| `body` | Long text | Yes | Section Markdown |
+
+Restrict both reference fields on `subjectPage` to entries of type
+`subjectSection`. The two reference fields provide fixed layout positions, not
+an arbitrary page builder. References preserve the order chosen by the editor.
+
+Create physics and English entries using their original paths:
+
+```text
+/life-as-a-teacher/explore-subjects/physics
+/life-as-a-teacher/explore-subjects/english
+```
+
+For physics, `spec/fixtures/files/contentful/physics.json` contains the page values
+in `items[0].fields` and the engineering section values in
+`includes.Entry[0].fields`. Create the section first with key `engineers`, then
+reference it from the physics entry's `additionalSections` field. Engineering
+content comes only from that linked section; omitting the reference omits the
+section.
+
+For English, `spec/fixtures/files/contentful/english.json` contains the page values
+in `items[0].fields` and the media-studies section values in
+`includes.Entry[0].fields`. Create the section first with key `media-studies`, then
+reference it from the English entry's `curriculumSections` field. Contentful
+generates its own entry IDs; select your new section rather than copying the
+fixture's link ID. These are request-test fixtures, not Contentful CLI import
+files.
+
+Rails retains the hero image, layout, quotes, shared teaching and qualification
+guidance, calls to action and date-dependent funding. Do not include those shared
+sections in the CMS body or they will appear twice. The local Markdown and ERB
+files remain available for rollback and page discovery. Rails attaches the
+engineering CTA to the physics `engineers` section and the dated media-studies
+funding guidance and GCSE link to the English `media-studies` section. Do not copy
+these generated footers into section bodies.
+
+Enable the subject migration only after both entries are ready:
+
+```dotenv
+CONTENTFUL_ENABLED=true
+CONTENTFUL_SUBJECTS_ENABLED=true
+```
+
+Restart Rails, then use the draft preview URL:
+
+```text
+/internal/contentful/preview/life-as-a-teacher/explore-subjects/physics
+/internal/contentful/preview/life-as-a-teacher/explore-subjects/english
+```
+
+Publish referenced sections as well as their parent page to make them available
+at the original public URLs. Turning `CONTENTFUL_SUBJECTS_ENABLED` off and
+restarting restores local physics and English content without disabling the
+pension-page migration. Other subject pages remain local. Missing required fields,
+unresolved references and references to unsupported content types fail explicitly
+rather than displaying local text as if it came from Contentful.
 
 ### Draft preview
 
