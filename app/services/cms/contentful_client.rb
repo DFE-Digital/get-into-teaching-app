@@ -9,11 +9,14 @@ module Cms
     def initialize(
       space: ENV.fetch("CONTENTFUL_SPACE_ID"),
       environment: ENV.fetch("CONTENTFUL_ENVIRONMENT", "master"),
-      token: ENV.fetch("CONTENTFUL_DELIVERY_TOKEN")
+      token: nil,
+      preview: false
     )
+      token ||= ENV.fetch(preview ? "CONTENTFUL_PREVIEW_TOKEN" : "CONTENTFUL_DELIVERY_TOKEN")
       @entries_path = "/spaces/#{space}/environments/#{environment}/entries"
 
-      @connection = Faraday.new(url: "https://cdn.contentful.com") do |connection|
+      host = preview ? "https://preview.contentful.com" : "https://cdn.contentful.com"
+      @connection = Faraday.new(url: host) do |connection|
         connection.headers["Authorization"] = "Bearer #{token}"
         connection.headers["Accept"] = "application/json"
 
@@ -34,7 +37,7 @@ module Cms
           "fields.path" => path,
           "include" => 0,
           "limit" => 2,
-        }
+        },
       )
 
       entries = response.body.fetch("items")

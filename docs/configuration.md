@@ -80,6 +80,38 @@ errors propagate to the normal error handling. Neither falls back to Markdown.
 Set `CONTENTFUL_ENABLED=false` and restart Rails to deliberately roll back.
 For deployment, store the delivery token in Azure Key Vault.
 
+### Draft preview
+
+Add `CONTENTFUL_PREVIEW_TOKEN` to the ignored `.env.development` file and restart
+Rails. Obtain the Content Preview API token from your Contentful API key; it is
+different from the delivery token. Store deployed preview tokens in Azure Key
+Vault too.
+
+With `CONTENTFUL_ENABLED=true`, open:
+
+```text
+/internal/contentful/preview/life-as-a-teacher/pay-and-benefits/teachers-pension-scheme
+```
+
+Preview always requires HTTP Basic authentication, including in local development
+and production. Use an existing configured user with the `author` or `publisher`
+role. Users without either role cannot preview drafts. Local credentials are
+configured through `BASIC_AUTH_CREDENTIALS`, for example
+`editor|your-password|author` in `.env.development`; use a unique password and do
+not commit it.
+
+Preview uses the same space, environment and path allowlist as published delivery,
+but fetches unpublished changes from `preview.contentful.com`. It displays a draft
+notice, forces noindex, returns `Cache-Control: private, no-store`, and bypasses
+static page caching, including on authentication failures. Public page URLs always
+use the Delivery API, even if a visitor adds a `preview` query parameter.
+
+To configure Contentful's entry preview URL, use your Rails application's origin
+followed by `/internal/contentful/preview{entry.fields.path}`. This assumes the
+`path` field includes its leading slash. The origin must be reachable by the
+editor's browser (localhost is suitable for a local spike). Do not put API tokens
+or user credentials in preview URLs. Use HTTPS for deployed previews.
+
 ## HTTP Basic authentication
 
 The app uses HTTP Basic authentication for three purposes:

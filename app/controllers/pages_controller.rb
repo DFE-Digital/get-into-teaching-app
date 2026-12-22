@@ -3,6 +3,8 @@ class PagesController < ApplicationController
   class InvalidPrivacyPolicy < RuntimeError; end
 
   before_action :init_funding_widget, only: %i[bursaries]
+  prepend_before_action :disable_preview_caching, only: :contentful_preview
+  before_action :authorize_contentful_preview, only: :contentful_preview
 
   MISSING_TEMPLATE_EXCEPTIONS = [
     ActionView::MissingTemplate,
@@ -59,6 +61,14 @@ class PagesController < ApplicationController
     render_page(params[:page])
   end
 
+  def contentful_preview
+    raise_not_found unless Cms::Routing.enabled_for?(content_template(params[:page]))
+
+    @contentful_preview = true
+    noindex
+    render_page(params[:page])
+  end
+
   # Avoid caching by rendering these pages manually:
   def home
     render_page("home")
@@ -81,8 +91,8 @@ class PagesController < ApplicationController
   end
 
   def authenticate?
-    # restrict the /values page to any user who has a login
-    %w[values].include?(action_name) || super
+    # Preview and /values require authentication even on the public site.
+    %w[values contentful_preview].include?(action_name) || super
   end
 
   def values
@@ -92,6 +102,16 @@ class PagesController < ApplicationController
   end
 
 private
+
+  def disable_preview_caching
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["X-Robots-Tag"] = "noindex, nofollow"
+  end
+
+  def authorize_contentful_preview
+    user = session[:user]
+    render_forbidden unless user.publisher? || user.author?
+  end
 
   def adviser_sign_up_url
     teacher_training_adviser_step_path(:identity)
@@ -112,7 +132,8 @@ private
     @page = ::Pages::Page.find content_template(path)
 
     if Cms::Routing.enabled_for?(@page.path)
-      @contentful_page = Cms::ContentfulClient.new.find_page(@page.path)
+      client = @contentful_preview ? Cms::ContentfulClient.new(preview: true) : Cms::ContentfulClient.new
+      @contentful_page = client.find_page(@page.path)
     end
 
     @page.ancestors.reverse.each do |page|
@@ -125,7 +146,7 @@ private
         .deep_merge(@page.frontmatter.to_h.deep_stringify_keys)
         .merge(@contentful_page.frontmatter)
       breadcrumb @front_matter["heading"] || @front_matter["title"], @page.path
-      response.headers["Cache-Control"] = "no-store"
+      response.headers["Cache-Control"] = "no-store" unless @contentful_preview
       render template: "pages/contentful", layout: page_layout
     else
       title = @page.heading || @page.title
@@ -184,7 +205,7 @@ private
 
   def rescue_missing_contentful_page(error)
     Rails.logger.warn(error.message)
-    response.headers["Cache-Control"] = "no-store"
+    response.headers["Cache-Control"] = "no-store" unless @contentful_preview
     rescue_missing_template
   end
 

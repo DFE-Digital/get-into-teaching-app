@@ -24,6 +24,13 @@ describe Middleware::ContentPageCache do
     expect(middleware.call(Rack::MockRequest.env_for("/help-and-support"))).to eq(cached_response)
   end
 
+  it "never serves a static preview file, even when the feature is disabled" do
+    allow(ENV).to receive(:[]).with("CONTENTFUL_ENABLED").and_return("false")
+
+    expect(middleware.call(Rack::MockRequest.env_for("/internal/contentful/preview#{path}"))).to eq(live_response)
+    expect(static).not_to have_received(:call)
+  end
+
   it "preserves static serving when the feature is disabled" do
     allow(ENV).to receive(:[]).with("CONTENTFUL_ENABLED").and_return("false")
 
