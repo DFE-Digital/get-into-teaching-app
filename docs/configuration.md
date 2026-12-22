@@ -66,7 +66,7 @@ CONTENTFUL_DELIVERY_TOKEN=your-delivery-token
 The standard-page allowlist in `app/models/cms/routing.rb` contains
 `/life-as-a-teacher/pay-and-benefits/teachers-pension-scheme`. The entry must use
 the `contentPage` content type and have a matching `path` field. Subject pages
-have a separate opt-in flag, described below.
+use the same `CONTENTFUL_ENABLED` flag, with their model described below.
 
 Rails retains the local page's layout, ancestor breadcrumbs and shared promos.
 Contentful supplies its title, heading, description, noindex flag and Markdown
@@ -154,11 +154,10 @@ engineering CTA to the physics `engineers` section and the dated media-studies
 funding guidance and GCSE link to the English `media-studies` section. Do not copy
 these generated footers into section bodies.
 
-Enable the subject migration only after both entries are ready:
+Enable Contentful only after all allowlisted entries are ready:
 
 ```dotenv
 CONTENTFUL_ENABLED=true
-CONTENTFUL_SUBJECTS_ENABLED=true
 ```
 
 Restart Rails, then use the draft preview URL:
@@ -169,9 +168,9 @@ Restart Rails, then use the draft preview URL:
 ```
 
 Publish referenced sections as well as their parent page to make them available
-at the original public URLs. Turning `CONTENTFUL_SUBJECTS_ENABLED` off and
-restarting restores local physics and English content without disabling the
-pension-page migration. Other subject pages remain local. Missing required fields,
+at the original public URLs. Setting `CONTENTFUL_ENABLED=false` and restarting
+restores local content for all migrated pages, including physics, English and the
+pension page. Other subject pages remain local. Missing required fields,
 unresolved references and references to unsupported content types fail explicitly
 rather than displaying local text as if it came from Contentful.
 

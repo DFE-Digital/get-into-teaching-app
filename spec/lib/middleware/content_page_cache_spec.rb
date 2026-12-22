@@ -37,12 +37,11 @@ describe Middleware::ContentPageCache do
     expect(middleware.call(Rack::MockRequest.env_for(path))).to eq(cached_response)
   end
 
-  it "bypasses static physics content only when subject migration is enabled" do
-    allow(ENV).to receive(:[]).with("CONTENTFUL_SUBJECTS_ENABLED").and_return("false")
+  it "bypasses static physics content only when Contentful is enabled" do
     env = Rack::MockRequest.env_for("/life-as-a-teacher/explore-subjects/physics")
 
-    expect(middleware.call(env)).to eq(cached_response)
-    allow(ENV).to receive(:[]).with("CONTENTFUL_SUBJECTS_ENABLED").and_return("true")
     expect(middleware.call(env)).to eq(live_response)
+    allow(ENV).to receive(:[]).with("CONTENTFUL_ENABLED").and_return("false")
+    expect(middleware.call(env)).to eq(cached_response)
   end
 end

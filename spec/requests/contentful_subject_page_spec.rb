@@ -12,7 +12,6 @@ describe "Contentful subject pages", type: :request do
   before do
     allow(ENV).to receive(:[]).and_call_original
     allow(ENV).to receive(:[]).with("CONTENTFUL_ENABLED").and_return("true")
-    allow(ENV).to receive(:[]).with("CONTENTFUL_SUBJECTS_ENABLED").and_return("true")
     allow(Cms::ContentfulClient).to receive(:new).and_return(client)
     allow(client).to receive(:find_page).with(path) { page }
   end
@@ -78,8 +77,8 @@ describe "Contentful subject pages", type: :request do
     end
   end
 
-  it "preserves the local physics page when subject migration is disabled" do
-    allow(ENV).to receive(:[]).with("CONTENTFUL_SUBJECTS_ENABLED").and_return("false")
+  it "preserves the local physics page when Contentful is disabled" do
+    allow(ENV).to receive(:[]).with("CONTENTFUL_ENABLED").and_return("false")
     get path, params: { branch: "2026" }
 
     expect(response).to have_http_status(:ok)
@@ -88,14 +87,6 @@ describe "Contentful subject pages", type: :request do
       "Tax-free bursaries of up to #{Value.get('bursaries_2026_postgraduate_physics_relevant')}",
     )
     expect(response.body).to include("artificial intelligence", "business studies and finance")
-    expect(Cms::ContentfulClient).not_to have_received(:new)
-  end
-
-  it "preserves the local page when the main Contentful flag is disabled" do
-    allow(ENV).to receive(:[]).with("CONTENTFUL_ENABLED").and_return("false")
-    get path
-
-    expect(response).to have_http_status(:ok)
     expect(Cms::ContentfulClient).not_to have_received(:new)
   end
 
@@ -200,8 +191,8 @@ describe "Contentful subject pages", type: :request do
       expect(document.css(".row.inset").text).to include("Fund your teacher training")
     end
 
-    it "preserves the local English page when subject migration is disabled" do
-      allow(ENV).to receive(:[]).with("CONTENTFUL_SUBJECTS_ENABLED").and_return("false")
+    it "preserves the local English page when Contentful is disabled" do
+      allow(ENV).to receive(:[]).with("CONTENTFUL_ENABLED").and_return("false")
       get path
 
       expect(response).to have_http_status(:ok)

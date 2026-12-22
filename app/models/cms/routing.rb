@@ -13,7 +13,7 @@ module Cms
     def self.enabled_for?(path)
       return false unless ENV["CONTENTFUL_ENABLED"] == "true"
 
-      PATHS.include?(path) || (ENV["CONTENTFUL_SUBJECTS_ENABLED"] == "true" && subject_page?(path))
+      PATHS.include?(path) || subject_page?(path)
     end
 
     def self.subject_page?(path)
