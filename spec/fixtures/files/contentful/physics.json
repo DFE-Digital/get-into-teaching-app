@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "fields": {
+        "internalName": "Physics subject page",
+        "path": "/life-as-a-teacher/explore-subjects/physics",
+        "title": "Become a physics teacher",
+        "description": "Find out how to become a physics teacher, including what you'll be teaching and what funding is available to help you train.",
+        "noindex": false,
+        "introduction": "Teaching physics, you’ll ignite a passion for understanding the mechanics of our world. You’ll inspire pupils to be curious about everything, from the smallest particle to the vastness of the universe.",
+        "whyTeach": "As a physics teacher, you’ll be engaging students in a wide range of experiments that can spark their interest. You could inspire your pupils to consider rewarding professions, from tackling climate change to artificial intelligence (AI).",
+        "pupilFutures": "Teaching physics opens the door for your pupils to pursue exciting careers. They could work in a diverse range of fields, from astronomy and sound engineering, to data science and programming.\n\nBy solving challenging problems, your pupils could make significant contributions to these impactful areas.\n\nYour pupils will learn more from you than you might think. As their teacher, you’ll guide your pupils though the skills they need to show their understanding of physics. You'll teach them valuable life skills such as critical thinking, decision making and problem solving.",
+        "curriculum": "You'll teach the [national curriculum for physics](https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study), with opportunities to develop your pupils' ability to think like physicists and see physics as a solution to many challenges.\n\nThemes you'll cover when you teach 11 to 14 year olds (key stage 3) include:\n\n* energy\n* motion and forces\n* electricity and electromagnetism\n* waves and matter\n\nExplore what teaching a key stage 3 science lesson would be like by visiting the [Oak National Academy website](https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units).\n\nThemes you’ll cover when you teach 14 to 16 year olds (key stage 4) include:\n\n* energy, forces and wave motion\n* electricity, magnetism and electromagnetism\n* the structure of matter\n* atomic structure and space physics\n\nThemes you’ll cover when you teach 16 to 18 year olds (key stage 5) include:\n\n* fields, vectors and scalars\n* mechanics and mechanical properties of matter\n* electric circuits and waves\n* matter, quantum and nuclear physics",
+        "degreeExamples": "Physics teacher training courses have had successful applications from candidates with a range of degrees, including maths, geology, business studies and finance.",
+        "additionalSections": [
+          {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "physics-engineers"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "includes": {
+    "Entry": [
+      {
+        "sys": {
+          "id": "physics-engineers",
+          "contentType": {
+            "sys": {
+              "id": "subjectSection"
+            }
+          }
+        },
+        "fields": {
+          "key": "engineers",
+          "heading": "Engineers teach physics",
+          "body": "If you're an engineer considering a career as a physics teacher, there's a teacher training course designed especially with your experience and skills in mind."
+        }
+      }
+    ]
+  }
+}

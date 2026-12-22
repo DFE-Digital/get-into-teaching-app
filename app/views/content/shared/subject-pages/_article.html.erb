@@ -1,0 +1,72 @@
+<div class="row inset">
+  <section class="col col-720 col-space-l-top">
+    <h2 class="heading--box-gitlilac">Why teach <%= @front_matter["subject"] %></h2>
+    <%= tag.div(class: ("inset" if @front_matter["subject"] == "English")) do %>
+      <%= cms_markdown(@contentful_page.why_teach) %>
+      <%= render "content/shared/teaching/benefits" %>
+      <%= render "content/shared/teaching/why_teach" %>
+    <% end %>
+  </section>
+
+  <section class="col col-720">
+    <%= render @contentful_page.quote_partials.first %>
+  </section>
+
+  <section class="col col-720 col-space-l-top">
+    <h2 class="heading--box-gitlilac">Shape your pupils' futures</h2>
+    <div class="inset">
+      <%= cms_markdown(@contentful_page.pupil_futures) %>
+    </div>
+  </section>
+
+  <section class="col col-720">
+    <%= render @contentful_page.quote_partials.last %>
+  </section>
+
+  <section class="col col-720">
+    <h2 class="heading--box-gitlilac">What you'll teach</h2>
+    <%= cms_markdown(@contentful_page.body) %>
+    <%= render "content/shared/teaching/ages_abilities" %>
+    <p>Explore more about <a href="/life-as-a-teacher/age-groups-and-specialisms/secondary">what teaching secondary is like</a>.</p>
+    <% @contentful_page.curriculum_sections.each do |section| %>
+      <%= render "content/shared/subject-pages/section", section: section %>
+    <% end %>
+  </section>
+
+  <section class="col col-space-m col-720">
+    <h2 class="heading--box-gitlilac">Start your journey into teaching <%= @front_matter["subject"] %></h2>
+    <%= render "content/shared/qualifications-training/check_qualifications" %>
+    <%= cms_markdown(@contentful_page.degree_examples) %>
+    <%= render "content/shared/qualifications-training/find_out_more" %>
+    <%= render "content/shared/qualifications-training/non_uk_qualifications" %>
+  </section>
+
+  <% if @front_matter["subject"] == "physics" %>
+    <section class="col col-space-m col-720">
+      <%= render "content/shared/qualifications-training/subject_knowledge" %>
+    </section>
+  <% end %>
+
+  <section class="col col-space-m col-720">
+    <h3>Fund your teacher training</h3>
+    <% if @front_matter["subject"] == "physics" %>
+      <%= render Content::TimedFinancialContentComponent.new(
+        default: { partial: "content/shared/teaching/bursary_scholarship" },
+        "2026": { partial: "content/shared/teaching/bursary_only" },
+      ) %>
+    <% else %>
+      <%= render "content/shared/teaching/bursary_no" %>
+    <% end %>
+    <%= render "content/shared/teaching/funding_support" %>
+  </section>
+
+  <% @contentful_page.additional_sections.each do |section| %>
+    <section class="col col-space-m col-720">
+      <%= render "content/shared/subject-pages/section", section: section %>
+    </section>
+  <% end %>
+
+  <section class="col col-720">
+    <%= render "content/shared/teaching/ect_support" %>
+  </section>
+</div>

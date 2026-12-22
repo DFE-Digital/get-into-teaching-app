@@ -1,0 +1,5 @@
+<%# Subject layouts render CMS fields inside their shared content partials. %>
+<% unless @contentful_page.is_a?(Cms::SubjectPage) %>
+  <%= render "pages/contentful_preview" if @contentful_preview %>
+  <%= cms_markdown(@contentful_page.body) %>
+<% end %>
