@@ -2,6 +2,99 @@ require "rails_helper"
 
 describe PagesController, type: :request do
   describe "#show" do
+    context "with Contentful content" do
+      let(:path) { "/life-as-a-teacher/pay-and-benefits/teachers-pension-scheme" }
+      let(:client) { instance_double(Cms::ContentfulClient) }
+      let(:page) do
+        Cms::Page.new(
+          "fields" => {
+            "path" => path,
+            "title" => "CMS pension title",
+            "heading" => "CMS pension heading",
+            "description" => "CMS pension description",
+            "noindex" => true,
+            "body" => "## Published content\n\nRead **this** [guide](/help-and-support).\n\n<script>alert('unsafe')</script>",
+          },
+        )
+      end
+
+      before do
+        allow(ENV).to receive(:[]).and_call_original
+        allow(ENV).to receive(:[]).with("CONTENTFUL_ENABLED").and_return("true")
+        allow(Cms::ContentfulClient).to receive(:new).and_return(client)
+        allow(client).to receive(:find_page).with(path).and_return(page)
+      end
+
+      it "renders CMS content and metadata in the existing layout" do
+        get path
+
+        document = Nokogiri::HTML(response.body)
+        expect(response).to have_http_status(:ok)
+        expect(document.at("h1").text).to eq("CMS pension heading")
+        expect(document.at("title").text).to include("CMS pension title")
+        expect(document.at('meta[name="description"]')["content"]).to eq("CMS pension description")
+        expect(response).not_to be_indexed
+        expect(document.at("article h2").text).to eq("Published content")
+        expect(document.at("article strong").text).to eq("this")
+        expect(document.at('article a[href="/help-and-support"]')).to be_present
+        expect(document.css("article script")).to be_empty
+        expect(response.body).to include("Pay and benefits")
+        expect(response.body).to include("Get Into Teaching")
+        expect(response.headers["Cache-Control"]).to eq("no-store")
+      end
+
+      it "fetches content again on the next request" do
+        get path
+        allow(client).to receive(:find_page).with(path).and_return(
+          Cms::Page.new("fields" => {
+            "path" => path,
+            "title" => "Updated title",
+            "description" => "Updated description",
+            "body" => "Updated published body",
+          }),
+        )
+        get path
+
+        expect(response.body).to include("Updated published body")
+        expect(response.body).not_to include("Published content")
+      end
+
+      it "uses Markdown when the flag is disabled" do
+        allow(ENV).to receive(:[]).with("CONTENTFUL_ENABLED").and_return("false")
+        get path
+
+        expect(response).to have_http_status(:ok)
+        expect(response.body).to include("How the teachers")
+        expect(Cms::ContentfulClient).not_to have_received(:new)
+      end
+
+      it "does not fetch Contentful for a page outside the allowlist" do
+        get "/help-and-support"
+
+        expect(response).to have_http_status(:ok)
+        expect(Cms::ContentfulClient).not_to have_received(:new)
+      end
+
+      it "returns a logged 404 without falling back when no entry is published" do
+        allow(client).to receive(:find_page).with(path).and_raise(
+          Cms::ContentfulClient::PageNotFound, "No published Contentful page for #{path}"
+        )
+        allow(Rails.logger).to receive(:warn)
+        get path
+
+        expect(response).to have_http_status(:not_found)
+        expect(response.body).not_to include("How the teachers")
+        expect(Rails.logger).to have_received(:warn).with("No published Contentful page for #{path}")
+        expect(response.headers["Cache-Control"]).to eq("no-store")
+      end
+
+      it "does not disguise an API outage as missing content or local Markdown" do
+        allow(client).to receive(:find_page).with(path).and_raise(Faraday::TimeoutError)
+
+        expect { get path }.to raise_error(Faraday::TimeoutError)
+      end
+    end
+
     context "with unknown page" do
       subject { response }
 
@@ -164,6 +257,12 @@ describe PagesController, type: :request do
 
     context "when no page has been resolved" do
       it { is_expected.to be false }
+    end
+
+    context "when Contentful content has been resolved" do
+      before { controller.instance_variable_set(:@contentful_page, Object.new) }
+
+      it { is_expected.to be true }
     end
 
     context "when the page's front matter declares a runtime component" do

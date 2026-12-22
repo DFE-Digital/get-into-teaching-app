@@ -50,6 +50,36 @@ make local setup-local-env
 
 This will populate `.env.development` with local development secrets. It also combines any non-secret environment variables from `.env.development.yml`.
 
+## Contentful spike
+
+Selected pages can use published Contentful content instead of their local
+Markdown body. This is disabled by default. To enable it locally, add the
+following to the ignored `.env.development` file and restart Rails:
+
+```dotenv
+CONTENTFUL_ENABLED=true
+CONTENTFUL_SPACE_ID=your-space-id
+CONTENTFUL_ENVIRONMENT=master
+CONTENTFUL_DELIVERY_TOKEN=your-delivery-token
+```
+
+The allowlist in `app/models/cms/routing.rb` initially contains only
+`/life-as-a-teacher/pay-and-benefits/teachers-pension-scheme`. The entry must use
+the `contentPage` content type and have a matching `path` field.
+
+Rails retains the local page's layout, ancestor breadcrumbs and shared promos.
+Contentful supplies its title, heading, description, noindex flag and Markdown
+body. The body is sanitised and does not process component or value placeholders.
+Keep the local Markdown file: navigation and sitemap discovery still use it.
+Changes to navigation or sitemap metadata remain developer-managed in this spike.
+
+Selected pages bypass the static page cache and return `Cache-Control: no-store`.
+Each request fetches published content; Contentful's own delivery cache may
+still affect freshness. A missing published entry returns a logged 404, while API
+errors propagate to the normal error handling. Neither falls back to Markdown.
+Set `CONTENTFUL_ENABLED=false` and restart Rails to deliberately roll back.
+For deployment, store the delivery token in Azure Key Vault.
+
 ## HTTP Basic authentication
 
 The app uses HTTP Basic authentication for three purposes:

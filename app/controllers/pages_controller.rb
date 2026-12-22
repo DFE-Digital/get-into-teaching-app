@@ -20,6 +20,7 @@ class PagesController < ApplicationController
 
   rescue_from *MISSING_TEMPLATE_EXCEPTIONS, with: :rescue_missing_template
   rescue_from InvalidPrivacyPolicy, with: :rescue_invalid_privacy_policy
+  rescue_from Cms::ContentfulClient::PageNotFound, with: :rescue_missing_contentful_page
 
   PAGE_LAYOUTS = [
     "layouts/home",
@@ -110,12 +111,27 @@ private
   def render_page(path)
     @page = ::Pages::Page.find content_template(path)
 
-    (@page.ancestors.reverse + [@page]).each do |page|
+    if Cms::Routing.enabled_for?(@page.path)
+      @contentful_page = Cms::ContentfulClient.new.find_page(@page.path)
+    end
+
+    @page.ancestors.reverse.each do |page|
       title = page.heading || page.title
       breadcrumb title, page.path if title.present?
     end
 
-    render template: @page.template, layout: page_layout
+    if @contentful_page
+      @front_matter = TemplateHandlers::Markdown.global_front_matter
+        .deep_merge(@page.frontmatter.to_h.deep_stringify_keys)
+        .merge(@contentful_page.frontmatter)
+      breadcrumb @front_matter["heading"] || @front_matter["title"], @page.path
+      response.headers["Cache-Control"] = "no-store"
+      render template: "pages/contentful", layout: page_layout
+    else
+      title = @page.heading || @page.title
+      breadcrumb title, @page.path if title.present?
+      render template: @page.template, layout: page_layout
+    end
   end
 
   def funding_widget_params
@@ -123,6 +139,8 @@ private
   end
 
   def page_uses_runtime_component?
+    return true if @contentful_page
+
     return false unless @page
 
     return true if @page.frontmatter.respond_to?(:nocache) && @page.frontmatter.nocache
@@ -162,6 +180,12 @@ private
         render status: :not_found, body: nil
       end
     end
+  end
+
+  def rescue_missing_contentful_page(error)
+    Rails.logger.warn(error.message)
+    response.headers["Cache-Control"] = "no-store"
+    rescue_missing_template
   end
 
   def rescue_invalid_privacy_policy
