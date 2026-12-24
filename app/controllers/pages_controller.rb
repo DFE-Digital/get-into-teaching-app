@@ -62,7 +62,7 @@ class PagesController < ApplicationController
   end
 
   def contentful_preview
-    raise_not_found unless Cms::Routing.enabled_for?(content_template(params[:page]))
+    raise_not_found unless Cms::Provider.preview_supported? && Cms::Routing.enabled_for?(content_template(params[:page]))
 
     @contentful_preview = true
     noindex
@@ -132,8 +132,7 @@ private
     @page = ::Pages::Page.find content_template(path)
 
     if Cms::Routing.enabled_for?(@page.path)
-      client = @contentful_preview ? Cms::ContentfulClient.new(preview: true) : Cms::ContentfulClient.new
-      @contentful_page = client.find_page(@page.path)
+      @contentful_page = Cms::Provider.client(preview: @contentful_preview.present?).find_page(@page.path)
     end
 
     @page.ancestors.reverse.each do |page|

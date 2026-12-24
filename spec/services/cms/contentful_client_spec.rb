@@ -2,10 +2,7 @@ require "rails_helper"
 
 describe Cms::ContentfulClient do
   around do |example|
-    VCR.configure { |config| config.ignore_hosts("cdn.contentful.com", "preview.contentful.com") }
-    example.run
-  ensure
-    VCR.configure { |config| config.unignore_hosts("cdn.contentful.com", "preview.contentful.com") }
+    VCR.turned_off { example.run }
   end
 
   let(:path) { "/life-as-a-teacher/pay-and-benefits/teachers-pension-scheme" }

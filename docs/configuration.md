@@ -206,6 +206,48 @@ followed by `/internal/contentful/preview{entry.fields.path}`. This assumes the
 editor's browser (localhost is suitable for a local spike). Do not put API tokens
 or user credentials in preview URLs. Use HTTPS for deployed previews.
 
+## OrchardCore spike
+
+The same pages can be served from OrchardCore instead of Contentful. Rails only
+swaps the client: `Cms::OrchardCoreClient` queries OrchardCore's GraphQL API and
+normalises the result into the hashes the `Cms` models already expect, so the
+models, views, routing allowlists and caching are unchanged. The single
+`CONTENTFUL_ENABLED` flag still switches all CMS-managed pages on and off.
+
+```dotenv
+CONTENTFUL_ENABLED=true
+CMS_PROVIDER=orchard_core
+ORCHARD_URL=https://your-host/your-tenant-prefix
+```
+
+`CMS_PROVIDER` defaults to `contentful`. `ORCHARD_URL` is the tenant root; the
+client appends `/api/graphql`. Only published content is read, anonymously, so
+no secret is needed.
+
+### OrchardCore setup
+
+- Enable the GraphQL feature for the tenant, and give the Anonymous role the
+  *Execute GraphQL Queries* permission plus View permission on the types below.
+- Create three content types and expose them to GraphQL (field names are
+  case-sensitive and become GraphQL field names):
+  - `ContentPage`: text `path`, `heading`, `description`; boolean `noindex`; Markdown `body`.
+  - `SubjectPage`: text `path`, `heading`, `description`; boolean `noIndex`; Markdown
+    `introduction`, `whyTeach`, `pupilFutures`, `curriculum`, `degreeExamples`;
+    content pickers `curriculumSections` and `additionalSections` (multiple, `SubjectSection` only).
+  - `SubjectSection`: text `key`, `heading`; Markdown `body`.
+- The title is the item's display text. `path` is a plain text field with a leading
+  slash, for example `/life-as-a-teacher/explore-subjects/english`. Rails rejects
+  duplicates (`DuplicatePath`) because OrchardCore does not enforce uniqueness.
+- Entries must be published. Content that is missing returns a logged 404; API
+  errors propagate, as with Contentful. Neither falls back to Markdown.
+
+### Limitations
+
+Draft preview is not available with OrchardCore yet. It would need the
+OpenID client-credentials flow enabled on the tenant and a `status: LATEST` query.
+Until then `/internal/contentful/preview/...` returns 404 when
+`CMS_PROVIDER=orchard_core`.
+
 ## HTTP Basic authentication
 
 The app uses HTTP Basic authentication for three purposes:

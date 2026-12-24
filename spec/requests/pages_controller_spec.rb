@@ -98,7 +98,7 @@ describe PagesController, type: :request do
         get path, params: { preview: "true" }
 
         expect(response).to have_http_status(:ok)
-        expect(Cms::ContentfulClient).to have_received(:new).with(no_args)
+        expect(Cms::ContentfulClient).to have_received(:new).with(preview: false)
         expect(response.body).not_to include("Contentful draft preview")
       end
     end
