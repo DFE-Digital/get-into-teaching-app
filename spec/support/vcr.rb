@@ -7,11 +7,14 @@ VCR.configure do |config|
   end
 
   # Use global cassettes unless the test specifies a custom casette.
-  config.around_http_request(->(req) { req.method == :get && VCR.turned_on? }) do |request|
-    if VCR.cassettes.any?
-      request.proceed
-    else
+  # The method check lives inside the hook, not in a filter: VCR runs the after
+  # hook for every request once any request has matched the filter, so filtering
+  # out POSTs breaks them when they follow a GET.
+  config.around_http_request do |request|
+    if request.method == :get && VCR.turned_on? && VCR.cassettes.none?
       VCR.use_cassette(request.uri, &request)
+    else
+      request.proceed
     end
   end
 end
