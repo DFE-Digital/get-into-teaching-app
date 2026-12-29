@@ -69,10 +69,10 @@ gem "dfe-reference-data", require: "dfe/reference_data", github: "DFE-Digital/df
 gem "benchmark"
 gem "hashids"
 gem "irb"
+gem "multi_json"
 gem "mutex_m"
 gem "ostruct"
 gem "reline"
-gem "multi_json"
 
 gem "dotenv-rails", ">= 2.7.6"
 
