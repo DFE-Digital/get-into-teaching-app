@@ -62,9 +62,10 @@ gem "faraday_middleware"
 
 gem "fastimage"
 
-gem "dfe-analytics", github: "DFE-Digital/dfe-analytics", tag: "v1.15.1"
+gem "dfe-analytics", github: "DFE-Digital/dfe-analytics", tag: "v1.16.4"
 gem "dfe-autocomplete", require: "dfe/autocomplete", github: "DFE-Digital/dfe-autocomplete"
 gem "dfe-reference-data", require: "dfe/reference_data", github: "DFE-Digital/dfe-reference-data", tag: "v3.8.6"
+gem "multi_json"
 
 gem "benchmark"
 gem "hashids"
@@ -96,9 +97,6 @@ gem "connection_pool", "< 3"
 
 gem "get_into_teaching_api_client_faraday", ">= 4.3.8", github: "DFE-Digital/get-into-teaching-api-ruby-client", require: "api/client"
 
-gem "redis"
-gem "redis-session-store", ">= 0.11.4"
-
 gem "govuk-components", "~> 6.6.0"
 gem "kaminari", "~> 1.2", ">= 1.2.2"
 gem "view_component", "4.15.0"
@@ -107,11 +105,6 @@ gem "google-api-client", ">= 0.53.0", require: false
 
 gem "net-smtp", ">= 0.3.3", require: false
 gem "rack-page_caching", github: "pkorenev/rack-page_caching", ref: "9ca404f"
-
-# NB: Do not update Sidekiq beyond version 6.5.5, as newer versions are incompatible
-# with the Redis instance we are using on AKS
-gem "sidekiq", ">= 6.5.5", "< 6.5.6"
-gem "sidekiq-cron"
 
 # Fix CVE errors
 gem "delegate", ">= 0.2.0"
@@ -187,8 +180,11 @@ group :rolling, :preprod, :production, :pagespeed do
   # loading the Gem monkey patches rails logger
   # only load in prod-like environments when we actually need it
   gem "amazing_print"
-  gem "rails_semantic_logger", ">= 4.12.0"
+  gem "rails_semantic_logger", "~> 4.20.0"
 end
 
 # Windows does not include zoneinfo files, so bundle the tzinfo-data gem
 gem "tzinfo-data", platforms: %i[windows jruby]
+
+gem "solid_cache", "~> 1.0"
+gem "solid_queue", "~> 1.7"

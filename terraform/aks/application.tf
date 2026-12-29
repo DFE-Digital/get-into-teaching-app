@@ -16,15 +16,16 @@ module "application_configuration" {
   is_rails_application = true
 
   config_variables = {
-    PGSSLMODE           = local.postgres_ssl_mode
-    BIGQUERY_DATASET    = var.dataset_name
-    BIGQUERY_PROJECT_ID = "get-into-teaching"
-    BIGQUERY_TABLE_NAME = "events"
+    PGSSLMODE                = local.postgres_ssl_mode
+    BIGQUERY_DATASET         = var.dataset_name
+    BIGQUERY_PROJECT_ID      = "get-into-teaching"
+    BIGQUERY_TABLE_NAME      = "events"
+    BIGQUERY_AIRBYTE_DATASET = var.airbyte_enabled ? local.gcp_dataset_name : null
+    AIRBYTE_SERVER_URL       = var.airbyte_enabled ? local.airbyte_server_url : null
+    BIGQUERY_POLICY_TAGS     = var.airbyte_enabled ? "{\"hidden\":\"projects/${local.gcp_project_id}/locations/${local.gcp_region}/taxonomies/${local.gcp_taxonomy_id}/policyTags/${local.gcp_policy_tag_id}\"}" : null
   }
   secret_variables = {
     DATABASE_URL = module.postgres.url
-    REDIS_URL    = module.redis-cache.url
-    REDIS_CACHE_URL = var.deploy_redis_cache ? module.redis-cache-store[0].url : module.redis-cache.url
     # below added from paas config
     HTTPAUTH_PASSWORD = module.infrastructure_secrets.map.HTTP-PASSWORD,
     HTTPAUTH_USERNAME = module.infrastructure_secrets.map.HTTP-USERNAME,
@@ -33,6 +34,13 @@ module "application_configuration" {
     #   keeping here as a reminder, but went be set in aks and need to confirm impact
     APP_ASSETS_URL           = length(var.asset_hostnames) == 0 ? "" : "https://${var.asset_hostnames[0]}.education.gov.uk"
     GOOGLE_CLOUD_CREDENTIALS = var.enable_dfe_analytics_federated_auth ? module.dfe_analytics[0].google_cloud_credentials : null
+    AIRBYTE_CLIENT_ID        = var.airbyte_enabled ? module.infrastructure_secrets.map.AIRBYTE-CLIENT-ID : null
+    AIRBYTE_CLIENT_SECRET    = var.airbyte_enabled ? module.infrastructure_secrets.map.AIRBYTE-CLIENT-SECRET : null
+    AIRBYTE_CONFIGURATION = var.airbyte_enabled ? jsonencode({
+      SOURCE_ID      = module.airbyte[0].airbyte_source_id
+      DESTINATION_ID = module.airbyte[0].airbyte_destination_id
+      CONNECTION_ID  = module.airbyte[0].airbyte_connection_id
+    }) : null
   }
 }
 
@@ -41,7 +49,7 @@ module "application_configuration" {
 # Terraform waits for this to complete before starting web_application and worker_application
 module "migrations" {
   source     = "./vendor/modules/aks//aks/job_configuration"
-  depends_on = [module.postgres, module.redis-cache]
+  depends_on = [module.postgres]
 
   namespace    = var.namespace
   environment  = local.environment
@@ -96,9 +104,9 @@ module "worker_application" {
   kubernetes_config_map_name = module.application_configuration.kubernetes_config_map_name
   kubernetes_secret_name     = module.application_configuration.kubernetes_secret_name
   docker_image               = var.docker_image
-  command                    = ["/bin/sh", "-c", "bundle exec sidekiq -C config/sidekiq.yml"]
-  max_memory                 = var.sidekiq_memory_max
-  replicas                   = var.sidekiq_replicas
+  command                    = ["/app/bin/worker"]
+  max_memory                 = var.worker_memory_max
+  replicas                   = var.worker_replicas
   enable_logit               = var.enable_logit
 
   enable_prometheus_monitoring = var.enable_prometheus_monitoring

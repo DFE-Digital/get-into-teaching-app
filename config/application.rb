@@ -39,7 +39,9 @@ module GetIntoTeachingWebsite
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
     config.exceptions_app = routes
-    config.active_job.queue_adapter = :sidekiq
+    config.active_job.queue_adapter = :solid_queue
+    config.solid_queue.preserve_finished_jobs = true
+    config.solid_queue.clear_finished_jobs_after = 1.day
 
     # View component previews
     config.view_component.previews.controller = "PreviewController"

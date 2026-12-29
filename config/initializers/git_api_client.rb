@@ -30,7 +30,9 @@ GetIntoTeachingApiClient.configure do |config|
   config.server_index = nil
   config.api_key_prefix["apiKey"] = "Bearer"
   config.scheme = "https"
-  config.cache_store = Rails.application.config.x.api_client_cache_store
+  api_cache_store = Rails.application.config.x.api_client_cache_store
+  api_cache_store = ActiveSupport::Cache.lookup_store(*api_cache_store) if api_cache_store.is_a?(Array)
+  config.cache_store = api_cache_store
 
   config.circuit_breaker = {
     enabled: true,

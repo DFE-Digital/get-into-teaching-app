@@ -74,45 +74,12 @@ describe Healthcheck do
     end
   end
 
-  describe "#test_redis" do
-    subject { described_class.new.test_redis }
-
-    before do
-      allow(ENV).to receive(:[]).and_call_original
-      allow(ENV).to receive(:[]).with("REDIS_URL").and_return \
-        "redis://localhost:6379/1"
-    end
-
-    context "with working connection" do
-      before do
-        allow(REDIS).to receive(:with).and_return "PONG"
-      end
-
-      it { is_expected.to be true }
-    end
-
-    context "with broken connection" do
-      before do
-        allow(REDIS).to receive(:with).and_raise Redis::CannotConnectError
-      end
-
-      it { is_expected.to be false }
-    end
-
-    context "with no configured connection" do
-      before { allow(ENV).to receive(:[]).with("REDIS_URL").and_return nil }
-
-      it { is_expected.to be_nil }
-    end
-  end
-
   describe "#to_h" do
     subject { described_class.new.to_h }
 
     it { is_expected.to include :app_sha }
     it { is_expected.to include :content_sha }
     it { is_expected.to include :api }
-    it { is_expected.to include :redis }
   end
 
   describe "#to_json" do
@@ -121,6 +88,5 @@ describe Healthcheck do
     it { is_expected.to include "app_sha" }
     it { is_expected.to include "content_sha" }
     it { is_expected.to include "api" }
-    it { is_expected.to include "redis" }
   end
 end

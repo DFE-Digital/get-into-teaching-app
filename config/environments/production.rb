@@ -1,4 +1,5 @@
 require "active_support/core_ext/integer/time"
+require_relative "../../lib/active_support/cache/namespaced_solid_cache_store"
 
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
@@ -57,11 +58,8 @@ Rails.application.configure do
   # Don't log any deprecations.
   config.active_support.report_deprecations = false
 
-  # Replace the default in-process memory cache store with a durable alternative.
-  config.cache_store = :redis_cache_store, { namespace: "GIT" }
-
-  # Replace the default in-process and non-durable queuing backend for Active Job.
-  # config.active_job.queue_adapter = :resque
+  # Solid Cache, stored in the primary database (see config/cache.yml).
+  config.cache_store = :namespaced_solid_cache_store, { namespace: "GIT" }
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.
@@ -103,7 +101,8 @@ Rails.application.configure do
 
   config.x.http_auth = ENV["BASIC_AUTH_CREDENTIALS"].presence
 
-  config.x.api_client_cache_store = ActiveSupport::Cache::RedisCacheStore.new(namespace: "GIT-HTTP")
+  # Built in config/initializers/git_api_client.rb, once Solid Cache is configured.
+  config.x.api_client_cache_store = [:namespaced_solid_cache_store, { namespace: "GIT-API" }]
 
   config.x.basic_auth = ENV["BASIC_AUTH"]
 

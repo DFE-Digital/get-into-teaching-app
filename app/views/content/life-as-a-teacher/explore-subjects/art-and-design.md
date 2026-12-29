@@ -8,7 +8,7 @@ description: |-
     Explore what's involved in becoming an art and design teacher, including what you'll be teaching and what funding is available to help you train.
 layout: "layouts/minimal"
 colour: "gitpurple-gitpurple white-text"
-image: "static/images/content/hero-images/art-easels.jpg"
+image: "static/images/content/hero-images/dfe_lowther_room_6595.jpg"
 content:
   - "content/shared/subject-pages/header"
   - "content/life-as-a-teacher/explore-subjects/art-and-design/article"

@@ -1,4 +1,6 @@
 DfE::Analytics.configure do |config|
+  # Queue payloads and internal housekeeping must never generate analytics jobs.
+  config.excluded_models_proc = ->(model) { model < SolidQueue::Record }
   # Whether to log events instead of sending them to BigQuery.
   #
   config.log_only = false
@@ -63,4 +65,9 @@ DfE::Analytics.configure do |config|
   end
 
   config.azure_federated_auth = ENV.include? "GOOGLE_CLOUD_CREDENTIALS"
+
+  # Perform airbyte checks on startup and allow airbyte config generation
+  # Review and development both run as "rolling", so use the variable that
+  # Terraform sets only when Airbyte is enabled.
+  config.airbyte_enabled = ENV["BIGQUERY_AIRBYTE_DATASET"].present?
 end

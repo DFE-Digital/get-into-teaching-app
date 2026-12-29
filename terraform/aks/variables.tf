@@ -97,28 +97,36 @@ variable "enable_prometheus_monitoring" {
   default = false
 }
 
-variable "sidekiq_memory_max" {
-  description = "maximum memory of the sidekiq"
+variable "worker_memory_max" {
+  description = "Maximum memory of the background worker"
   default     = "1Gi"
 }
 
-variable "sidekiq_replicas" {
-  description = "number of replicas of the sidekiq"
+variable "worker_replicas" {
+  description = "Number of background worker replicas"
   default     = 1
 }
 
 variable "postgres_version" { default = 17 }
-
-variable "deploy_redis_cache" {
-  default     = false
-  description = "Deploy a separate Redis instance for caching (production only)"
-}
 
 variable "pg_airbyte_enabled" {
   description = "Enable Airbyte integration for Postgres"
   default     = false
 }
 
+# wal_threshold is read by the database-replication-monitor workflow, not by terraform
+variable "wal_threshold" {
+  default     = null
+  description = "WAL size in bytes above which the monitor workflow drops the Airbyte replication slot"
+}
+
 locals {
+  gcp_project_id    = "get-into-teaching"
+  gcp_region        = "europe-west2"
+  gcp_taxonomy_id   = "6582996680844371982"
+  gcp_policy_tag_id = "3882815557042264125"
+  gcp_keyring       = "git-key-ring"
+  gcp_key           = "git-key"
+
   postgres_ssl_mode = var.enable_postgres_ssl ? "require" : "disable"
 }

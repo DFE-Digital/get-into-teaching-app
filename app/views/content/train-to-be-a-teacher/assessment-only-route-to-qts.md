@@ -31,9 +31,9 @@ provider_groups:
     - header: "Best Practice Network"
       link: "https://www.bestpracticenet.co.uk/QTS-Assessment-Only-Route"
       name: "Vanessa Sawyer"
-      email: "vanessa.sawyer@bestpracticenet.co.uk"
-      telephone: "07976077145"
-      international_phone: "+447976077145"
+      email: "Teach@bestpracticenet.co.uk"
+      telephone: "0117 920 9200"
+      international_phone: "+441179209200"
       
     - header: "Chiltern Training Group"
       link: "https://www.ctg.ac.uk"
@@ -249,6 +249,13 @@ provider_groups:
       telephone: "01603 773708"
       international_phone: "+441603773708"
       
+    - header: "Teach East SCITT"
+      link: "https://www.teacheast.org/"
+      name: "Henry Sauntson"
+      email: "hsauntson@teacheast.org"
+      telephone: "01733 252235"
+      international_phone: "+441733252235"
+      
     - header: "The Cambridge Partnership - Meridian Trust ITT"
       link: "https://campartnership.org/assessment-only/"
       name: "Beverley Collier"
@@ -383,6 +390,13 @@ provider_groups:
       email: "AO@roehampton.ac.uk"
       
       
+      
+    - header: "University of Sussex"
+      link: "https://www.sussex.ac.uk/schools/education-and-social-work/study/education/teacher-training/assessment-only"
+      name: "Mike Lambert"
+      email: "AOQTS@sussex.ac.uk"
+      telephone: "01273 678783"
+      international_phone: "+441273678783"
       
     - header: "Wandsworth Primary Schools' Consortium"
       link: "https://www.scitt.co.uk/our-courses/assessment-only-route/"
@@ -649,6 +663,13 @@ provider_groups:
       telephone: "023 8059 8958"
       international_phone: "+442380598958"
       
+    - header: "University of Sussex"
+      link: "https://www.sussex.ac.uk/schools/education-and-social-work/study/education/teacher-training/assessment-only"
+      name: "Mike Lambert"
+      email: "AOQTS@sussex.ac.uk"
+      telephone: "01273 678783"
+      international_phone: "+441273678783"
+      
     - header: "University of Winchester"
       link: "https://www.winchester.ac.uk/study/Short-courses/Courses/Assessment-Only-Route-to-Qualified-Teacher-Status/"
       name: "Keith Smith"
@@ -913,9 +934,9 @@ provider_groups:
     - header: "Best Practice Network"
       link: "https://www.bestpracticenet.co.uk/QTS-Assessment-Only-Route"
       name: "Vanessa Sawyer"
-      email: "vanessa.sawyer@bestpracticenet.co.uk"
-      telephone: "07976077145"
-      international_phone: "+447976077145"
+      email: "Teach@bestpracticenet.co.uk"
+      telephone: "0117 920 9200"
+      international_phone: "+441179209200"
       
     - header: "Coventry University, National Institute of Teaching and Education"
       link: "https://www.coventry.ac.uk/nite/teacher-training/assessment-only-qts/"

@@ -7,7 +7,7 @@ promo_content:
 navigation: 20.20
 navigation_title: Fees and financial support for non-UK trainee teachers
 navigation_description: Learn more about teacher training fees in England and financial help.
-image: "static/images/content/hero-images/peer-to-peer-guidance.jpg"
+image: "static/images/content/hero-images/0003.jpg"
 backlink: "../../"
 expander:
   refugees-asylum-seekers:
@@ -44,20 +44,15 @@ If one of the following applies to you, you may be able to get some support:
 
 Support may include: 
 
-* a reduction in fees to the home fee rate paid by UK applicants (set at a maximum of $fees_pgitt_domesticfulltime$) – if you’re eligible, this fee will be the same for all courses offered by training providers 
+* a reduction in fees to the home fee rate paid by UK applicants (set at a maximum of $fees_pgitt_domesticfulltime2027$ for the $finance_loannextacademicyear$) – if you’re eligible, this fee will be the same for all courses offered by training providers 
 
 * student loans to help with tuition fees and living costs
 
 ## Teacher training fees
 
-Teacher training fees for non-UK citizens vary between training providers.
+Most non-UK citizens will not be eligible for financial support to help with fees. Teacher training fees vary depending on the training provider, and are usually higher for non-UK citizens. 
 
-Fees cost:
-
-* an average of $fees_pgitt_internationalaverage$
-* a maximum of about $fees_pgitt_internationalmaxfulltime$
-
-Most non-UK candidates will not be eligible for financial support to help with fees.
+Check with your training provider to find out how much your course will cost before choosing a course.
 
 $refugees-asylum-seekers$
 
