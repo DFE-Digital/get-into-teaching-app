@@ -50,6 +50,162 @@ make local setup-local-env
 
 This will populate `.env.development` with local development secrets. It also combines any non-secret environment variables from `.env.development.yml`.
 
+## Contentful spike
+
+Selected pages can use published Contentful content instead of their local
+Markdown body. This is disabled by default. To enable it locally, add the
+following to the ignored `.env.development` file and restart Rails:
+
+```dotenv
+CONTENTFUL_ENABLED=true
+CONTENTFUL_SPACE_ID=your-space-id
+CONTENTFUL_ENVIRONMENT=master
+CONTENTFUL_DELIVERY_TOKEN=your-delivery-token
+```
+
+The standard-page allowlist in `app/models/cms/routing.rb` contains
+`/life-as-a-teacher/pay-and-benefits/teachers-pension-scheme`. The entry must use
+the `contentPage` content type and have a matching `path` field. Subject pages
+use the same `CONTENTFUL_ENABLED` flag, with their model described below.
+
+Rails retains the local page's layout, ancestor breadcrumbs and shared promos.
+Contentful supplies its title, heading, description, noindex flag and Markdown
+body. The body is sanitised and does not process component or value placeholders.
+Keep the local Markdown file: navigation and sitemap discovery still use it.
+Changes to navigation or sitemap metadata remain developer-managed in this spike.
+
+Selected pages bypass the static page cache and return `Cache-Control: no-store`.
+Each request fetches published content; Contentful's own delivery cache may
+still affect freshness. A missing published entry returns a logged 404, while API
+errors propagate to the normal error handling. Neither falls back to Markdown.
+Set `CONTENTFUL_ENABLED=false` and restart Rails to deliberately roll back.
+For deployment, store the delivery token in Azure Key Vault.
+
+### Subject pages
+
+Physics and English use the same CMS model and shared Rails article template.
+Create a second content type with
+API ID `subjectPage` and the following field IDs. Use `internalName` as its entry
+display field.
+
+| Field ID | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `internalName` | Short text | Yes | Editor-facing name |
+| `path` | Short text | Yes | Unique full site-relative path |
+| `title` | Short text | Yes | Page title and hero heading |
+| `heading` | Short text | No | Breadcrumb label, falling back to title |
+| `description` | Short text | Yes | SEO description |
+| `noindex` | Boolean | No | Defaults to false |
+| `introduction` | Long text | Yes | Plain-text hero introduction, excluding funding |
+| `whyTeach` | Long text | Yes | Markdown beneath "Why teach [subject]" |
+| `pupilFutures` | Long text | Yes | Markdown beneath "Shape your pupils' futures" |
+| `curriculum` | Long text | Yes | Markdown beneath "What you'll teach" |
+| `degreeExamples` | Long text | Yes | Subject-specific degree guidance |
+| `curriculumSections` | References, many | No | Ordered `subjectSection` entries after the curriculum |
+| `additionalSections` | References, many | No | Ordered `subjectSection` entries after funding |
+
+Keep fields non-localised for the spike. Use Markdown editors for the section
+fields except `introduction`. Fields contain prose, lists and links, not Rails
+component placeholders or partial paths. Rails supplies the common section
+headings; optional section headings come from Contentful.
+Subject pages use the Contentful field ID `curriculum` for their curriculum
+Markdown. Standard `contentPage` entries and `subjectSection` entries still use
+`body`.
+
+Create a content type with API ID `subjectSection` for optional sections:
+
+| Field ID | Type | Required | Purpose |
+| --- | --- | --- | --- |
+| `key` | Short text | Yes | Stable section identifier |
+| `heading` | Short text | Yes | Section heading; use as the entry display field |
+| `body` | Long text | Yes | Section Markdown |
+
+Restrict both reference fields on `subjectPage` to entries of type
+`subjectSection`. The two reference fields provide fixed layout positions, not
+an arbitrary page builder. References preserve the order chosen by the editor.
+
+Create physics and English entries using their original paths:
+
+```text
+/life-as-a-teacher/explore-subjects/physics
+/life-as-a-teacher/explore-subjects/english
+```
+
+For physics, `spec/fixtures/files/contentful/physics.json` contains the page values
+in `items[0].fields` and the engineering section values in
+`includes.Entry[0].fields`. Create the section first with key `engineers`, then
+reference it from the physics entry's `additionalSections` field. Engineering
+content comes only from that linked section; omitting the reference omits the
+section.
+
+For English, `spec/fixtures/files/contentful/english.json` contains the page values
+in `items[0].fields` and the media-studies section values in
+`includes.Entry[0].fields`. Create the section first with key `media-studies`, then
+reference it from the English entry's `curriculumSections` field. Contentful
+generates its own entry IDs; select your new section rather than copying the
+fixture's link ID. These are request-test fixtures, not Contentful CLI import
+files.
+
+Rails retains the hero image, layout, quotes, shared teaching and qualification
+guidance, calls to action and date-dependent funding. Do not include those shared
+sections in the CMS body or they will appear twice. The local Markdown and ERB
+files remain available for rollback and page discovery. Rails attaches the
+engineering CTA to the physics `engineers` section and the dated media-studies
+funding guidance and GCSE link to the English `media-studies` section. Do not copy
+these generated footers into section bodies.
+
+Enable Contentful only after all allowlisted entries are ready:
+
+```dotenv
+CONTENTFUL_ENABLED=true
+```
+
+Restart Rails, then use the draft preview URL:
+
+```text
+/internal/contentful/preview/life-as-a-teacher/explore-subjects/physics
+/internal/contentful/preview/life-as-a-teacher/explore-subjects/english
+```
+
+Publish referenced sections as well as their parent page to make them available
+at the original public URLs. Setting `CONTENTFUL_ENABLED=false` and restarting
+restores local content for all migrated pages, including physics, English and the
+pension page. Other subject pages remain local. Missing required fields,
+unresolved references and references to unsupported content types fail explicitly
+rather than displaying local text as if it came from Contentful.
+
+### Draft preview
+
+Add `CONTENTFUL_PREVIEW_TOKEN` to the ignored `.env.development` file and restart
+Rails. Obtain the Content Preview API token from your Contentful API key; it is
+different from the delivery token. Store deployed preview tokens in Azure Key
+Vault too.
+
+With `CONTENTFUL_ENABLED=true`, open:
+
+```text
+/internal/contentful/preview/life-as-a-teacher/pay-and-benefits/teachers-pension-scheme
+```
+
+Preview always requires HTTP Basic authentication, including in local development
+and production. Use an existing configured user with the `author` or `publisher`
+role. Users without either role cannot preview drafts. Local credentials are
+configured through `BASIC_AUTH_CREDENTIALS`, for example
+`editor|your-password|author` in `.env.development`; use a unique password and do
+not commit it.
+
+Preview uses the same space, environment and path allowlist as published delivery,
+but fetches unpublished changes from `preview.contentful.com`. It displays a draft
+notice, forces noindex, returns `Cache-Control: private, no-store`, and bypasses
+static page caching, including on authentication failures. Public page URLs always
+use the Delivery API, even if a visitor adds a `preview` query parameter.
+
+To configure Contentful's entry preview URL, use your Rails application's origin
+followed by `/internal/contentful/preview{entry.fields.path}`. This assumes the
+`path` field includes its leading slash. The origin must be reachable by the
+editor's browser (localhost is suitable for a local spike). Do not put API tokens
+or user credentials in preview URLs. Use HTTPS for deployed previews.
+
 ## HTTP Basic authentication
 
 The app uses HTTP Basic authentication for three purposes:

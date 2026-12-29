@@ -1,0 +1,46 @@
+{
+  "items": [
+    {
+      "fields": {
+        "internalName": "English subject page",
+        "path": "/life-as-a-teacher/explore-subjects/english",
+        "title": "Become an English teacher",
+        "description": "Find out how to become a English teacher, including what you'll teach and what funding is available to help you train.",
+        "noindex": false,
+        "introduction": "Teaching English is more than just reading and writing. It's opening doors to new worlds and perspectives. You'll encourage a passion for language and a love of creativity, helping shape the voices of the future.",
+        "whyTeach": "As an English teacher, you’ll teach pupils essential skills. From reading and writing to engaging in debates, you’ll nurture their ability to think critically and communicate effectively, preparing them for life beyond the classroom.",
+        "pupilFutures": "Teaching English opens the door for your pupils to pursue exciting careers in fields such as journalism, marketing, and publishing. You may even inspire the next generation of teachers.\n\nYour pupils will learn more from you than you might think. As their teacher, you'll guide them through the skills they need to show their understanding of written and spoken English. You'll teach them valuable life skills such as critical thinking, creativity and communication.",
+        "curriculum": "Many schools follow the [national curriculum for English](https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study).\n\nEnglish subject content in key stages 3 and 4 is divided into reading, writing, spoken English, and vocabulary and grammar.\n\nSkills you’ll cover when you teach 11 to 14 year olds (key stage 3) include:\n\n* developing a love of reading increasingly difficult material\n* understanding how authors' choices can change meaning\n* summarising and organising material to support arguments\n* writing a range of stories, scripts, poetry and letters\n* planning, drafting and editing writing\n* using standard English confidently\n* giving short speeches and presentations\n* rehearsing and performing play scripts and poems\n\nExplore what teaching a key stage 3 English lesson would be like by visiting the [Oak National Academy website](https://www.thenational.academy/teachers/programmes/english-secondary-ks3/units).\n\nSkills you'll cover when you teach 14 to 16 year olds (key stage 4) include:\n\n* understanding and evaluating texts\n* analysing a writer’s choice of vocabulary, grammar and structure\n* writing accurately and fluently for pleasure and information\n* adapting writing style for different purposes and audiences\n* analysing some of the differences between written and spoken English\n* listening to the contributions of others\n* improvising, rehearsing and performing play scripts\n\nAt A level and AS level (key stage 5) English is divided into language and literature. You’ll help pupils develop a deeper knowledge and understanding of:\n\n* language analysis\n* functions of texts\n* relationships between writers and audiences\n* text structure\n* interpreting meaning\n* analysing genre and mode",
+        "degreeExamples": "English teacher training courses have had successful applications from candidates with a range of degrees, including psychology, creative writing, history and journalism.",
+        "curriculumSections": [
+          {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "english-media-studies"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "includes": {
+    "Entry": [
+      {
+        "sys": {
+          "id": "english-media-studies",
+          "contentType": {
+            "sys": {
+              "id": "subjectSection"
+            }
+          }
+        },
+        "fields": {
+          "key": "media-studies",
+          "heading": "Teaching media studies",
+          "body": "If you have a passion for teaching media, you can train as a media studies teacher. However, since media studies is not part of the national curriculum, schools often prefer to hire teachers who can also teach another subject, such as English.\n\nAs a media studies teacher, you’ll inspire pupils to critically engage with the world by exploring a diverse range of media forms. You’ll empower pupils to understand how media shapes and targets audiences, while equipping them with the skills to produce their own creative media content."
+        }
+      }
+    ]
+  }
+}

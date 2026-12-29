@@ -51,6 +51,7 @@ Rails.application.routes.draw do
   }
 
   namespace :internal do
+    get "contentful/preview/*page", to: "/pages#contentful_preview", as: :contentful_preview
     resources :events, only: %i[index show new create edit]
     put "/approve", to: "events#approve"
     put "/withdraw", to: "events#withdraw"

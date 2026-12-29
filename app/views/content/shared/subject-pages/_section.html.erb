@@ -1,0 +1,18 @@
+<h3><%= section.heading %></h3>
+<%= cms_markdown(section.body) %>
+<% if @front_matter["subject"] == "English" && section.key == "media-studies" %>
+  <%= render Content::TimedFinancialContentComponent.new(
+    default: {
+      text: "While there's no bursary for trainee media studies teachers, you may be eligible for tuition fee and maintenance loans.",
+    },
+    "2025": {
+      text: "While there's no bursary or scholarship for trainee media studies teachers, you may be eligible for tuition fee and maintenance loans.",
+    },
+  ) %>
+  <p>Find out <a href="https://www.gov.uk/government/publications/gcse-media-studies">what pupils will learn in media studies at GCSE</a>.</p>
+<% elsif @front_matter["subject"] == "physics" && section.key == "engineers" %>
+  <%= render CallsToAction::ArrowLinkComponent.new(
+    link_target: "/life-as-a-teacher/explore-subjects/engineers-teach-physics",
+    link_text: "Find out more about the Engineers teach physics training programme",
+  ) %>
+<% end %>
