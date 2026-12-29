@@ -1,0 +1,65 @@
+{
+  "kind": "collectionType",
+  "collectionName": "subject_pages",
+  "info": {
+    "singularName": "subject-page",
+    "pluralName": "subject-pages",
+    "displayName": "Subject Page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "path": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "noindex": {
+      "type": "boolean",
+      "default": false
+    },
+    "introduction": {
+      "type": "richtext",
+      "required": true
+    },
+    "whyTeach": {
+      "type": "richtext",
+      "required": true
+    },
+    "pupilFutures": {
+      "type": "richtext",
+      "required": true
+    },
+    "curriculum": {
+      "type": "richtext",
+      "required": true
+    },
+    "degreeExamples": {
+      "type": "richtext",
+      "required": true
+    },
+    "curriculumSections": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::subject-section.subject-section"
+    },
+    "additionalSections": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::subject-section.subject-section"
+    }
+  }
+}

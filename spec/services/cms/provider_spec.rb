@@ -30,6 +30,19 @@ describe Cms::Provider do
     end
   end
 
+  context "when the provider is strapi" do
+    let(:provider) { "strapi" }
+
+    it "uses the Strapi client, including for preview" do
+      allow(Cms::StrapiClient).to receive(:new)
+
+      described_class.client(preview: true)
+
+      expect(Cms::StrapiClient).to have_received(:new).with(preview: true)
+      expect(described_class).to be_preview_supported
+    end
+  end
+
   context "when the provider is unknown" do
     let(:provider) { "nope" }
 

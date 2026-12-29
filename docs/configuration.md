@@ -248,6 +248,71 @@ OpenID client-credentials flow enabled on the tenant and a `status: LATEST` quer
 Until then `/internal/contentful/preview/...` returns 404 when
 `CMS_PROVIDER=orchard_core`.
 
+## Strapi spike
+
+The same three pages can be served from a local Strapi 5 instance. As with
+OrchardCore, only the client changes: `Cms::StrapiClient` reads Strapi's REST API
+and normalises the response into the hashes the `Cms` models expect. Unlike
+OrchardCore, draft preview works.
+
+### Run Strapi locally
+
+The `strapi/` directory holds a development-only project. Its content types are
+defined in code (`strapi/src/api/*/content-types`), so there is nothing to model by hand.
+
+```sh
+cd strapi
+docker compose up -d --build
+docker compose logs -f strapi   # wait for "Strapi started successfully"
+```
+
+On first start the bootstrap (`strapi/src/index.js`) grants the public role read
+access, creates an admin user, seeds the three pages, and logs a read-only API
+token as `STRAPI_API_TOKEN=...`. Copy it from the logs once:
+
+```sh
+docker compose logs strapi | grep -o 'STRAPI_API_TOKEN=[0-9a-f]*'
+```
+
+The admin UI is at <http://localhost:1337/admin> (`admin@example.com` /
+`Password123!`, set in `strapi/docker-compose.yml`). All secrets in that file are
+throwaway values for local use only. Data lives in the `strapi-data` Docker
+volume; `docker compose down -v` resets it, including the token and seed content.
+
+### Point Rails at it
+
+```dotenv
+CONTENTFUL_ENABLED=true
+CMS_PROVIDER=strapi
+STRAPI_URL=http://localhost:1337
+STRAPI_API_TOKEN=the-token-from-the-logs
+```
+
+`STRAPI_API_TOKEN` is only used for draft preview. Published content is public.
+Preview uses the same route and Basic auth as Contentful
+(`/internal/contentful/preview{path}`) and asks Strapi for `status=draft`.
+
+### Content model
+
+All three are collection types with draft and publish enabled. Fields match the
+Contentful model (`path` is unique and includes its leading slash):
+
+- `content-page`: `path`, `title`, `heading`, `description`, `noindex`, Markdown `body`.
+- `subject-page`: the same metadata, Markdown `introduction`, `whyTeach`,
+  `pupilFutures`, `curriculum`, `degreeExamples`, and many-to-many relations
+  `curriculumSections` and `additionalSections` to `subject-section`.
+- `subject-section`: `key`, `heading`, Markdown `body`.
+
+Strapi's `richtext` type stores Markdown, so bodies map straight onto the sanitised renderer.
+Relations are only returned when populated, so the client requests them explicitly.
+
+### Draft protection
+
+By default Strapi returns drafts to anyone who can `find` when `?status=draft` is
+sent, including anonymous callers. `strapi/src/policies/published-only-without-token.js`
+is attached to the content routes and rejects `status=draft` unless the request
+carries a valid API token. Keep that policy if this model is ever used beyond the spike.
+
 ## HTTP Basic authentication
 
 The app uses HTTP Basic authentication for three purposes:

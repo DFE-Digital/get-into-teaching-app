@@ -1,0 +1,27 @@
+{
+  "kind": "collectionType",
+  "collectionName": "subject_sections",
+  "info": {
+    "singularName": "subject-section",
+    "pluralName": "subject-sections",
+    "displayName": "Subject Section"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "key": {
+      "type": "string",
+      "required": true
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}

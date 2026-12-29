@@ -1,0 +1,56 @@
+{
+  "contentPages": [
+    {
+      "path": "/life-as-a-teacher/pay-and-benefits/teachers-pension-scheme",
+      "title": "Teachers' pension scheme",
+      "heading": "Teachers' pension scheme",
+      "description": "Learn about the teachers' pension scheme and the benefits it offers.",
+      "noindex": false,
+      "body": "__NB: this text is coming from Strapi CMS__\n\nOne of the great benefits of a teaching career is a secure pension that will help you save for your future. \n\n## How the teachers' pension works\n\nYou’ll automatically be enrolled into the pension scheme at the start of your career. You'll remain in the scheme if you move teaching jobs, unless you opt out. \n\nUnder the scheme, you'll automatically pay from your salary into your pension each month. At the same time, your employer also contributes.\n\nOnce you join the scheme, it's quick and easy to manage your pension online.\n\n## Salary-based pension contributions\n\nThe teachers' pension scheme includes an employer contribution of 28.6%.\n\nIt’s a defined benefit pension, which means it’s based on your salary rather than the amount you contribute. [Find out more about teacher pay](/life-as-a-teacher/pay-and-benefits/teacher-pay).\n\nIf your salary increases, the pension contributions you and your employer make will increase too. You can also choose to pay extra contributions if you want to. [Learn more about paying extra contributions on the teachers' pension scheme website](https://www.teacherspensions.co.uk/members/working-life/paying-in/increasing-your-pension/additional-pension.aspx).\n\n## Teachers' pension contributions are tax-free\n\nTeachers' pension contributions are tax-free, as the scheme is registered with HM Revenue and Customs.\n\nIt’s also one of only 8 pension schemes backed by the government. This means that it’s not reliant on pension money being invested elsewhere.\n\nThe scheme is flexible so you can convert part of your pension early as a tax-free lump sum. \n\n## Financial protection for your family\n\nIf you became ill during your career, you could apply for early ill-health retirement.\n\nIf you were to die while actively paying into your pension, a nominated beneficiary would receive a death grant. After 2 years of paying into your pension, a nominated beneficiary would also receive a pension after you die. \n\nTo find out more about the teachers’ pension scheme, visit the [teachers' pension scheme website](https://www.teacherspensions.co.uk/members/new-starter.aspx).\n"
+    }
+  ],
+  "subjectSections": [
+    {
+      "key": "engineers",
+      "heading": "Engineers teach physics",
+      "body": "If you're an engineer considering a career as a physics teacher, there's a teacher training course designed especially with your experience and skills in mind."
+    },
+    {
+      "key": "media-studies",
+      "heading": "Teaching media studies",
+      "body": "If you have a passion for teaching media, you can train as a media studies teacher. However, since media studies is not part of the national curriculum, schools often prefer to hire teachers who can also teach another subject, such as English.\n\nAs a media studies teacher, you’ll inspire pupils to critically engage with the world by exploring a diverse range of media forms. You’ll empower pupils to understand how media shapes and targets audiences, while equipping them with the skills to produce their own creative media content."
+    }
+  ],
+  "subjectPages": [
+    {
+      "path": "/life-as-a-teacher/explore-subjects/physics",
+      "title": "Become a physics teacher",
+      "description": "Find out how to become a physics teacher, including what you'll be teaching and what funding is available to help you train.",
+      "noindex": false,
+      "introduction": "Teaching physics, you’ll ignite a passion for understanding the mechanics of our world. You’ll inspire pupils to be curious about everything, from the smallest particle to the vastness of the universe.",
+      "whyTeach": "As a physics teacher, you’ll be engaging students in a wide range of experiments that can spark their interest. You could inspire your pupils to consider rewarding professions, from tackling climate change to artificial intelligence (AI).",
+      "pupilFutures": "Teaching physics opens the door for your pupils to pursue exciting careers. They could work in a diverse range of fields, from astronomy and sound engineering, to data science and programming.\n\nBy solving challenging problems, your pupils could make significant contributions to these impactful areas.\n\nYour pupils will learn more from you than you might think. As their teacher, you’ll guide your pupils though the skills they need to show their understanding of physics. You'll teach them valuable life skills such as critical thinking, decision making and problem solving.",
+      "curriculum": "You'll teach the [national curriculum for physics](https://www.gov.uk/government/publications/national-curriculum-in-england-science-programmes-of-study/national-curriculum-in-england-science-programmes-of-study), with opportunities to develop your pupils' ability to think like physicists and see physics as a solution to many challenges.\n\nThemes you'll cover when you teach 11 to 14 year olds (key stage 3) include:\n\n* energy\n* motion and forces\n* electricity and electromagnetism\n* waves and matter\n\nExplore what teaching a key stage 3 science lesson would be like by visiting the [Oak National Academy website](https://www.thenational.academy/teachers/programmes/science-secondary-ks3/units).\n\nThemes you’ll cover when you teach 14 to 16 year olds (key stage 4) include:\n\n* energy, forces and wave motion\n* electricity, magnetism and electromagnetism\n* the structure of matter\n* atomic structure and space physics\n\nThemes you’ll cover when you teach 16 to 18 year olds (key stage 5) include:\n\n* fields, vectors and scalars\n* mechanics and mechanical properties of matter\n* electric circuits and waves\n* matter, quantum and nuclear physics",
+      "degreeExamples": "Physics teacher training courses have had successful applications from candidates with a range of degrees, including maths, geology, business studies and finance.",
+      "curriculumSections": [],
+      "additionalSections": [
+        "engineers"
+      ]
+    },
+    {
+      "path": "/life-as-a-teacher/explore-subjects/english",
+      "title": "Become an English teacher",
+      "description": "Find out how to become a English teacher, including what you'll teach and what funding is available to help you train.",
+      "noindex": false,
+      "introduction": "Teaching English is more than just reading and writing. It's opening doors to new worlds and perspectives. You'll encourage a passion for language and a love of creativity, helping shape the voices of the future.",
+      "whyTeach": "As an English teacher, you’ll teach pupils essential skills. From reading and writing to engaging in debates, you’ll nurture their ability to think critically and communicate effectively, preparing them for life beyond the classroom.",
+      "pupilFutures": "Teaching English opens the door for your pupils to pursue exciting careers in fields such as journalism, marketing, and publishing. You may even inspire the next generation of teachers.\n\nYour pupils will learn more from you than you might think. As their teacher, you'll guide them through the skills they need to show their understanding of written and spoken English. You'll teach them valuable life skills such as critical thinking, creativity and communication.",
+      "curriculum": "Many schools follow the [national curriculum for English](https://www.gov.uk/government/publications/national-curriculum-in-england-english-programmes-of-study/national-curriculum-in-england-english-programmes-of-study).\n\nEnglish subject content in key stages 3 and 4 is divided into reading, writing, spoken English, and vocabulary and grammar.\n\nSkills you’ll cover when you teach 11 to 14 year olds (key stage 3) include:\n\n* developing a love of reading increasingly difficult material\n* understanding how authors' choices can change meaning\n* summarising and organising material to support arguments\n* writing a range of stories, scripts, poetry and letters\n* planning, drafting and editing writing\n* using standard English confidently\n* giving short speeches and presentations\n* rehearsing and performing play scripts and poems\n\nExplore what teaching a key stage 3 English lesson would be like by visiting the [Oak National Academy website](https://www.thenational.academy/teachers/programmes/english-secondary-ks3/units).\n\nSkills you'll cover when you teach 14 to 16 year olds (key stage 4) include:\n\n* understanding and evaluating texts\n* analysing a writer’s choice of vocabulary, grammar and structure\n* writing accurately and fluently for pleasure and information\n* adapting writing style for different purposes and audiences\n* analysing some of the differences between written and spoken English\n* listening to the contributions of others\n* improvising, rehearsing and performing play scripts\n\nAt A level and AS level (key stage 5) English is divided into language and literature. You’ll help pupils develop a deeper knowledge and understanding of:\n\n* language analysis\n* functions of texts\n* relationships between writers and audiences\n* text structure\n* interpreting meaning\n* analysing genre and mode",
+      "degreeExamples": "English teacher training courses have had successful applications from candidates with a range of degrees, including psychology, creative writing, history and journalism.",
+      "curriculumSections": [
+        "media-studies"
+      ],
+      "additionalSections": []
+    }
+  ]
+}
