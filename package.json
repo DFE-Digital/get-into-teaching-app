@@ -22,7 +22,7 @@
     "rails-ujs": "^5.2.8",
     "sass": "^1.98.0",
     "sass-mq": "^6.0.0",
-    "semver": "7.7.3",
+    "semver": "7.8.6",
     "sinon": "^21.0.3",
     "trix": "^2.1.18",
     "turbolinks": "^5.2.0"
@@ -42,7 +42,7 @@
     "jest-environment-jsdom": "^29.7.0",
     "postcss": "8",
     "prettier": "^3.8.1",
-    "semver": "7.7.3",
+    "semver": "7.8.6",
     "stylelint": "^16.20.0",
     "stylelint-config-gds": "^2.0.0"
   },
