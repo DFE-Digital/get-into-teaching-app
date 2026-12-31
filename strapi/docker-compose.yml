@@ -1,0 +1,19 @@
+# Local, development-only Strapi for the CMS spike.
+# The secrets below are throwaway values and must never be used elsewhere.
+services:
+  strapi:
+    build: .
+    ports:
+      - "1337:1337"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+
+    volumes:
+      - ./config:/srv/app/config
+      - ./src:/srv/app/src
+      - ./seed:/srv/app/seed
+      - strapi-data:/srv/app/.tmp
+
+volumes:
+  strapi-data:
